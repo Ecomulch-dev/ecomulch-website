@@ -1,6 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  images: {
+    // Photos uploaded in the admin are stored in the Supabase "media" bucket.
+    // Next.js only resizes images from approved hosts, so allow public files
+    // from Supabase storage (and nothing else from that domain).
+    remotePatterns: [
+      { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" },
+    ],
+  },
   async headers() {
     // Until go-live (ALLOW_INDEXING=true) ask search engines not to index
     // anything, images included. See src/lib/indexing.ts.
