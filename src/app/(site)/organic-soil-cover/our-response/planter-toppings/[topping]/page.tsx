@@ -53,8 +53,8 @@ export default async function ToppingPage({ params }: Params) {
                   image={p.image}
                   imageAlt={p.imageAlt}
                   title={p.caption}
-                  aspect="aspect-[472/208]"
-                  sizes="(max-width: 1024px) 50vw, 33vw"
+                  aspect="aspect-[3/4]"
+                  sizes="(max-width: 1024px) 50vw, 33vw" /* ds-allow-hardcode: srcset hint matching the lg breakpoint */
                 />
               </li>
             ))}
