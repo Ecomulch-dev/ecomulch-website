@@ -164,7 +164,7 @@ function ImageField({
             </div>
             <div>
               <p className="text-xs font-600 text-ink">How it will look in different box shapes</p>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-500">
                 The same photo is shown in wide boxes on laptops and taller boxes on phones.
               </p>
               <div className="mt-2 flex items-end gap-2">
@@ -195,7 +195,7 @@ function ImageField({
           </div>
         </div>
       ) : (
-        <p className="mt-2 text-xs text-slate-400">No photo yet. Upload one or paste its address above.</p>
+        <p className="mt-2 text-xs text-slate-500">No photo yet. Upload one or paste its address above.</p>
       )}
     </div>
   );
