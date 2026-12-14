@@ -25,6 +25,41 @@ function Label({ def }: { def: FieldDef }) {
 /* Image field — upload or paste a path                               */
 /* ------------------------------------------------------------------ */
 
+/** Longest side, in pixels, that uploads are resized to. */
+const MAX_EDGE = 2400;
+
+/**
+ * Shrink a photo in the browser before uploading: phone photos are often
+ * 3–8 MB, which makes pages slow and goes over the hosting upload limit
+ * (4.5 MB). Resizes to MAX_EDGE and re-encodes (JPEG, or WebP when the image
+ * has transparency). Falls back to the original file if anything fails or
+ * the result isn't smaller. GIFs are left alone (they may be animated).
+ */
+async function shrinkImage(file: File): Promise<File> {
+  if (!/^image\/(jpeg|png|webp|avif)$/.test(file.type)) return file;
+  try {
+    const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const scale = Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height));
+    const w = Math.round(bitmap.width * scale);
+    const h = Math.round(bitmap.height * scale);
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.drawImage(bitmap, 0, 0, w, h);
+    bitmap.close();
+    const keepAlpha = file.type === "image/png" || file.type === "image/webp";
+    const type = keepAlpha ? "image/webp" : "image/jpeg";
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, 0.85));
+    if (!blob || blob.size >= file.size) return file;
+    const name = file.name.replace(/\.[^.]+$/, "") + (keepAlpha ? ".webp" : ".jpg");
+    return new File([blob], name, { type });
+  } catch {
+    return file;
+  }
+}
+
 function ImageField({
   value,
   onChange,
@@ -43,7 +78,7 @@ function ImageField({
     setUploading(true);
     try {
       const fd = new FormData();
-      fd.append("file", file);
+      fd.append("file", await shrinkImage(file));
       const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
       const data = await res.json();
       if (res.ok && data.url) onChange(data.url);

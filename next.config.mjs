@@ -2,6 +2,9 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
+    // Keep resized copies for 31 days. Uploaded files get a unique name, so a
+    // changed photo is a new URL and never shows a stale copy.
+    minimumCacheTTL: 2678400,
     // Photos uploaded in the admin are stored in the Supabase "media" bucket.
     // Next.js only resizes images from approved hosts, so allow public files
     // from Supabase storage (and nothing else from that domain).

@@ -7,7 +7,9 @@ import { OSC_MULCH_START } from "@/lib/content/defaults/organic-soil-cover";
 import { ic, linkFor } from "@/lib/content/page-helpers";
 import { rich } from "@/lib/content/rich";
 
-export const dynamic = "force-dynamic";
+// Served ready-made; an admin save rebuilds it at once (see the admin API
+// routes), and this refresh is only a safety net.
+export const revalidate = 600;
 
 export const metadata: Metadata = {
   title: "Getting Started with Our Organic Mulches",

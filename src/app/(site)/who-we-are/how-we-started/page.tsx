@@ -7,7 +7,9 @@ import { WHO_HOW } from "@/lib/content/defaults/who-how";
 import { ic } from "@/lib/content/page-helpers";
 import { Paras } from "@/lib/content/rich";
 
-export const dynamic = "force-dynamic";
+// Served ready-made; an admin save rebuilds it at once (see the admin API
+// routes), and this refresh is only a safety net.
+export const revalidate = 600;
 
 export const metadata: Metadata = {
   title: "How We Started",

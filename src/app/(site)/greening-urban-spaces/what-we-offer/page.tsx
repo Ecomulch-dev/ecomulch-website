@@ -8,7 +8,9 @@ import { GUS_OFFER } from "@/lib/content/defaults/gus-offer";
 import { badge, ic } from "@/lib/content/page-helpers";
 import { Paras } from "@/lib/content/rich";
 
-export const dynamic = "force-dynamic";
+// Served ready-made; an admin save rebuilds it at once (see the admin API
+// routes), and this refresh is only a safety net.
+export const revalidate = 600;
 
 export const metadata: Metadata = {
   title: "What We Offer",

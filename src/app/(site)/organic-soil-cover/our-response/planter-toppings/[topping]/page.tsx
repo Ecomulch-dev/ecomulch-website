@@ -7,9 +7,15 @@ import { TOPPINGS, TOPPING_PRODUCTS } from "@/lib/content/defaults/organic-soil-
 import { ic } from "@/lib/content/page-helpers";
 import { rich } from "@/lib/content/rich";
 
-export const dynamic = "force-dynamic";
+// Served ready-made; an admin save rebuilds it at once (see the admin API
+// routes), and this refresh is only a safety net.
+export const revalidate = 600;
 
 type Params = { params: Promise<{ topping: string }> };
+
+export function generateStaticParams() {
+  return Object.keys(TOPPING_PRODUCTS).map((topping) => ({ topping }));
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { topping } = await params;
@@ -54,6 +60,7 @@ export default async function ToppingPage({ params }: Params) {
                   imageAlt={p.imageAlt}
                   title={p.caption}
                   aspect="aspect-[3/4]"
+                  priority={i < 3}
                   sizes="(max-width: 1024px) 50vw, 33vw" /* ds-allow-hardcode: srcset hint matching the lg breakpoint */
                 />
               </li>

@@ -470,6 +470,7 @@ export function CaptionPhoto({
   caption,
   aspect = "aspect-[16/10]",
   sizes = "(max-width: 640px) 50vw, 25vw",
+  priority = false,
 }: {
   image: string;
   imageAlt: string;
@@ -477,11 +478,13 @@ export function CaptionPhoto({
   caption?: string;
   aspect?: string;
   sizes?: string;
+  /** Load at once (photos visible on arrival) instead of on scroll. */
+  priority?: boolean;
 }) {
   return (
     <figure className="flex h-full flex-col overflow-hidden rounded-2xl bg-wash-mint">
       <div className={`relative ${aspect} overflow-hidden rounded-2xl`}>
-        <Image src={image} alt={imageAlt} fill sizes={sizes} className="object-cover" />
+        <Image src={image} alt={imageAlt} fill sizes={sizes} priority={priority} className="object-cover" />
       </div>
       <figcaption className="px-3 pb-3 pt-2.5 sm:px-4 sm:pb-4">
         <span className="block text-[1rem] font-800 leading-[1.22] text-pine-deep sm:text-[1.15rem] xl:text-[1.25rem]">{title}</span>

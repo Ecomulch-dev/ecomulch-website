@@ -1,7 +1,9 @@
 import { guardApi } from "@/lib/admin-session";
 import { getRepository } from "@/lib/content/repository";
 
-const MAX_BYTES = 8 * 1024 * 1024; // 8 MB
+// The admin shrinks photos in the browser before sending (field-inputs.tsx);
+// the hosting platform rejects request bodies over 4.5 MB anyway.
+const MAX_BYTES = 4.5 * 1024 * 1024;
 const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
 
 export async function POST(req: Request) {
@@ -26,7 +28,7 @@ export async function POST(req: Request) {
   }
   if (file.size > MAX_BYTES) {
     return Response.json(
-      { error: "Image is too large (max 8 MB)." },
+      { error: "Image is too large even after resizing (max 4.5 MB). Try a JPG photo." },
       { status: 400 },
     );
   }

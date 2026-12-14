@@ -8,9 +8,15 @@ import { MULCHES, MULCH_PRODUCTS } from "@/lib/content/defaults/organic-soil-cov
 import { ic } from "@/lib/content/page-helpers";
 import { rich } from "@/lib/content/rich";
 
-export const dynamic = "force-dynamic";
+// Served ready-made; an admin save rebuilds it at once (see the admin API
+// routes), and this refresh is only a safety net.
+export const revalidate = 600;
 
 type Params = { params: Promise<{ mulch: string }> };
+
+export function generateStaticParams() {
+  return Object.keys(MULCH_PRODUCTS).map((mulch) => ({ mulch }));
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { mulch } = await params;
@@ -71,6 +77,7 @@ export default async function MulchPage({ params }: Params) {
                     title={p.title}
                     caption={p.caption}
                     aspect="aspect-[16/11]"
+                    priority={i < 2}
                     sizes="(max-width: 1024px) 50vw, 28vw"
                   />
                 </li>

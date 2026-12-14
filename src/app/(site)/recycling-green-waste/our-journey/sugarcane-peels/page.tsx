@@ -3,7 +3,9 @@ import { JourneyFrame, JourneySteps, type JourneyShared } from "@/components/sec
 import { getPageContent } from "@/lib/content/store";
 import { JOURNEY_SHARED, JOURNEY_SUGARCANE } from "@/lib/content/defaults/journey";
 
-export const dynamic = "force-dynamic";
+// Served ready-made; an admin save rebuilds it at once (see the admin API
+// routes), and this refresh is only a safety net.
+export const revalidate = 600;
 
 export const metadata: Metadata = {
   title: "Sugarcane Peels — Our Recycling Green Waste Journey",
