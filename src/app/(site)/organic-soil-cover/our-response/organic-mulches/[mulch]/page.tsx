@@ -69,19 +69,24 @@ export default async function MulchPage({ params }: Params) {
               </InfoCard>
             </div>
             <ul className="grid grid-cols-2 content-start gap-3 lg:gap-4 lg:pt-2">
-              {photos.items.map((p, i) => (
-                <li key={i}>
+              {photos.items.map((p, i) => {
+                // With an odd number of photos (e.g. 5), the last one spans both
+                // columns as a wide photo so the grid never ends with a gap.
+                const lone = photos.items.length % 2 === 1 && i === photos.items.length - 1;
+                return (
+                <li key={i} className={lone ? "col-span-2" : undefined}>
                   <CaptionPhoto
                     image={p.image}
                     imageAlt={p.imageAlt}
                     title={p.title}
                     caption={p.caption}
-                    aspect="aspect-[16/11]"
+                    aspect={lone ? "aspect-[16/7]" : "aspect-[16/11]"}
                     priority={i < 2}
-                    sizes="(max-width: 1024px) 50vw, 28vw"
+                    sizes={lone ? "(max-width: 1024px) 100vw, 56vw" : "(max-width: 1024px) 50vw, 28vw"} /* ds-allow-hardcode: srcset hints at the lg breakpoint */
                   />
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
           <div className="mt-6 lg:mt-8">

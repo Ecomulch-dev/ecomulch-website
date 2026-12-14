@@ -7,7 +7,7 @@
  * Mobile first: grids collapse to single-column rows, the ordering process
  * becomes an accordion and button pairs stack.
  */
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import { ArrowRight, ChevronDown, ShoppingCart } from "lucide-react";
 import type { IconComponent } from "@/components/icons";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";

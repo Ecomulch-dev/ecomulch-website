@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ChevronDown, Quote } from "lucide-react";
 import { CrumbBar, SectionTitle } from "@/components/who/sub-parts";

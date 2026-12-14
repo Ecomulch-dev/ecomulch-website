@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import type { IconComponent } from "@/components/icons";
 
 /**

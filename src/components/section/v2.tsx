@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";

@@ -3,7 +3,7 @@
  * content was hardcoded, now fed from CMS data. Add a `case` here whenever you
  * add a block type to `blocks-schema.ts`.
  */
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import Link from "next/link";
 import { ArrowRight, type LucideIcon } from "lucide-react";
 import { Eyebrow } from "@/components/ui/eyebrow";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import { CircleCheck, Play } from "lucide-react";
 import { BODY, GoButton, Panel, PlainHead } from "@/components/section/osc";
 import { SmartLink } from "@/components/section/explore";

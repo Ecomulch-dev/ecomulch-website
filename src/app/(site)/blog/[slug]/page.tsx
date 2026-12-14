@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/smart-image";
+import { parseImageValue } from "@/lib/image-value";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, ChevronRight, Leaf, ListTree } from "lucide-react";
@@ -49,7 +50,7 @@ export async function generateMetadata({ params, searchParams }: Params): Promis
       description: a.metaDescription,
       publishedTime: a.date,
       authors: [a.author],
-      images: [{ url: a.featuredImage, alt: a.featuredAlt }],
+      images: [{ url: parseImageValue(a.featuredImage).src, alt: a.featuredAlt }],
     },
   };
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import { ArrowRight, MapPin, Play } from "lucide-react";
 import { IntroHero, SmartLink } from "@/components/section/explore";
 import { BODY, ChallengeCards, GoButton, H2, Panel, StepFlow } from "@/components/section/osc";

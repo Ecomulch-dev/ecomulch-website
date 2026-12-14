@@ -6,7 +6,7 @@
  * Mobile first: every explore list is a single column of tappable rows on
  * phones and only spreads into cards/columns from `lg` up.
  */
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import Link from "next/link";
 import { Fragment } from "react";
 import { ArrowRight } from "lucide-react";

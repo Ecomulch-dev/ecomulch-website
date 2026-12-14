@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import { LeafPairIcon } from "@/components/icons";
 import { IconDisc, IntroHero } from "@/components/section/explore";
 import { ActionStrip, BODY, FactorCard, GoButton, H3, SectionLead } from "@/components/section/osc";

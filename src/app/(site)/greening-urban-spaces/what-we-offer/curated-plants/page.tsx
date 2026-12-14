@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import { IntroHero } from "@/components/section/explore";
 import { BODY, ChallengeCards, GoButton, H2, Panel, SectionHero, StepFlow } from "@/components/section/osc";
 import { SectionCrumbs } from "@/components/section/section-crumbs";

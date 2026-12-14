@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/smart-image";
 import { ArrowRight } from "lucide-react";
 import { LeafPairIcon } from "@/components/icons";
 import {

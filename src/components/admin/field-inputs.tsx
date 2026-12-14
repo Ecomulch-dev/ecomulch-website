@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ChevronDown, ChevronUp, Plus, Trash2, Upload, Loader2 } from "lucide-react";
 import { ICON_OPTIONS, resolveIcon } from "@/lib/content/icon-registry";
 import type { FieldDef } from "@/lib/content/types";
+import { formatImageValue, objectPosition, parseImageValue, type ImageSettings } from "@/lib/image-value";
 
 /* ------------------------------------------------------------------ */
 /* Shared primitives                                                  */
@@ -81,7 +82,7 @@ function ImageField({
       fd.append("file", await shrinkImage(file));
       const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
       const data = await res.json();
-      if (res.ok && data.url) onChange(data.url);
+      if (res.ok && data.url) onChange(data.url); // a new photo starts centred and cropped
       else setErr(data.error || "Upload failed");
     } catch {
       setErr("Upload failed");
@@ -91,50 +92,111 @@ function ImageField({
     }
   }
 
+  const img = parseImageValue(value);
+  const set = (next: Partial<ImageSettings>) => onChange(formatImageValue({ ...img, ...next }));
+
+  /** Click on the full photo sets the point that must stay in view. */
+  function pickFocus(e: React.MouseEvent<HTMLImageElement>) {
+    const r = e.currentTarget.getBoundingClientRect();
+    set({ focus: { x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 } });
+  }
+
   return (
     <div>
-      <div className="flex items-start gap-3">
-        <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-lg border border-line bg-surface">
-          {value ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={value} alt="" className="h-full w-full object-cover" />
-          ) : (
-            <span className="grid h-full w-full place-items-center text-[11px] text-slate-400">
-              No image
-            </span>
-          )}
-        </div>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3">
         <div className="flex-1">
           <input
             type="text"
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
+            value={img.src}
+            onChange={(e) => onChange(formatImageValue({ ...img, src: e.target.value }))}
             placeholder="/images/example.jpg"
             className={inputCls}
           />
-          <button
-            type="button"
-            onClick={() => fileRef.current?.click()}
-            disabled={uploading}
-            className="mt-2 inline-flex items-center gap-2 rounded-lg border border-brand-600/40 px-3 py-1.5 text-xs font-600 text-brand-700 transition-colors hover:bg-brand-50 disabled:opacity-60"
-          >
-            {uploading ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            ) : (
-              <Upload className="h-3.5 w-3.5" />
-            )}
-            Upload new photo
-          </button>
-          <input
-            ref={fileRef}
-            type="file"
-            accept="image/*"
-            onChange={onFile}
-            className="hidden"
-          />
           {err && <p className="mt-1 text-xs text-rust-600">{err}</p>}
         </div>
+        <button
+          type="button"
+          onClick={() => fileRef.current?.click()}
+          disabled={uploading}
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-brand-600/40 px-3 py-2.5 text-xs font-600 text-brand-700 transition-colors hover:bg-brand-50 disabled:opacity-60"
+        >
+          {uploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
+          Upload new photo
+        </button>
+        <input ref={fileRef} type="file" accept="image/*" onChange={onFile} className="hidden" />
       </div>
+
+      {img.src ? (
+        <div className="mt-3 rounded-xl border border-line bg-surface p-3">
+          <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <div>
+              <p className="text-xs font-600 text-ink">Click the part of the photo that must always stay in view</p>
+              <div className="relative mt-2 inline-block max-w-full">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={img.src}
+                  alt=""
+                  onClick={pickFocus}
+                  className="block max-h-64 max-w-full cursor-crosshair rounded-lg"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white bg-brand-600 shadow-[0_0_0_1px_rgba(0,0,0,0.4)]"
+                  style={{ left: `${img.focus?.x ?? 50}%`, top: `${img.focus?.y ?? 50}%` }}
+                />
+              </div>
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+                <label className="inline-flex cursor-pointer items-center gap-2 font-600 text-ink">
+                  <input
+                    type="checkbox"
+                    checked={img.fit === "contain"}
+                    onChange={(e) => set({ fit: e.target.checked ? "contain" : "cover" })}
+                    className="h-4 w-4 accent-brand-600"
+                  />
+                  Show whole photo (never crop it)
+                </label>
+                {img.focus && (
+                  <button type="button" onClick={() => set({ focus: null })} className="font-600 text-brand-700 hover:underline">
+                    Reset to centre
+                  </button>
+                )}
+              </div>
+            </div>
+            <div>
+              <p className="text-xs font-600 text-ink">How it will look in different box shapes</p>
+              <p className="text-[11px] text-slate-400">
+                The same photo is shown in wide boxes on laptops and taller boxes on phones.
+              </p>
+              <div className="mt-2 flex items-end gap-2">
+                {[
+                  { label: "Wide", cls: "aspect-video w-[45%]" },
+                  { label: "Square", cls: "aspect-square w-[26%]" },
+                  { label: "Tall", cls: "aspect-[3/4] w-[22%]" },
+                ].map((b) => (
+                  <figure key={b.label} className={b.cls}>
+                    <div className="relative h-full w-full overflow-hidden rounded-md border border-line bg-white">
+                      {img.fit === "contain" && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={img.src} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70 blur-md" />
+                      )}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={img.src}
+                        alt=""
+                        className={`absolute inset-0 h-full w-full ${img.fit === "contain" ? "object-contain" : "object-cover"}`}
+                        style={{ objectPosition: objectPosition(img.focus) }}
+                      />
+                    </div>
+                    <figcaption className="mt-1 text-center text-[11px] text-slate-500">{b.label}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <p className="mt-2 text-xs text-slate-400">No photo yet. Upload one or paste its address above.</p>
+      )}
     </div>
   );
 }
