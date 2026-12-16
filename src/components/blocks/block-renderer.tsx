@@ -300,7 +300,8 @@ function BlockView({ block, ctx }: { block: Block; ctx: RenderContext }) {
         <TeamHero
           image={s(d.image) || "/images/who-hero-team-sharp.jpg"}
           imageAlt={s(d.imageAlt)}
-          mobileImage={s(d.mobileImage)}
+          // Pages saved before the phone photo existed have no such field: use the team photo made for phones.
+          mobileImage={d.mobileImage === undefined ? "/images/who-hero-team-mobile.jpg" : s(d.mobileImage)}
           heading={s(d.heading)}
         />
       );
@@ -314,7 +315,8 @@ function BlockView({ block, ctx }: { block: Block; ctx: RenderContext }) {
         cta?: string;
         href?: string;
       }>(d.items);
-      const heading = s(d.heading);
+      // Pages saved before the heading existed have no such field; a blank heading hides it.
+      const heading = d.heading === undefined ? "Discover Our Story" : s(d.heading);
       return (
         <section id="explore" className="relative isolate scroll-mt-24 overflow-hidden bg-sage pb-16 pt-10 lg:pb-24 lg:pt-14">
           <LeafSpray className="-left-12 -top-4 -z-10 h-56 w-auto -scale-x-100 text-pine/[0.07] lg:h-72" />
