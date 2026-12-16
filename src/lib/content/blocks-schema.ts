@@ -778,14 +778,12 @@ export const BLOCK_SCHEMAS: Record<string, BlockSchema> = {
           { key: "icon", label: "Icon (shown on phones)", type: "icon" },
         ],
       },
-      { key: "scrollLabel", label: "Scroll prompt", type: "text" },
     ],
     makeDefault: () => ({
       image: "/images/home-hero-mulch.jpg",
       imageAlt: "",
       title: "Headline",
       buttons: [{ label: "About EcoMulch", target: "#about", tone: "cream", icon: "people" }],
-      scrollLabel: "Scroll down to explore",
     }),
   },
 
@@ -810,8 +808,6 @@ export const BLOCK_SCHEMAS: Record<string, BlockSchema> = {
       { key: "buttonHref", label: "Button link", type: "url" },
       { key: "image", label: "Photo", type: "image" },
       { key: "imageAlt", label: "Photo description", type: "text" },
-      { key: "continueLabel", label: "Continue prompt", type: "text", help: "Optional. Shown at the bottom, e.g. Continue to Our Work. Leave blank to end the page here." },
-      { key: "continueTarget", label: "Continue scrolls to", type: "text", help: "The next section's anchor, e.g. #our-work." },
     ],
     makeDefault: () => ({
       anchor: "about",
@@ -852,8 +848,6 @@ export const BLOCK_SCHEMAS: Record<string, BlockSchema> = {
           { key: "href", label: "Links to", type: "url" },
         ],
       },
-      { key: "continueLabel", label: "Continue prompt", type: "text", help: "Optional. Shown at the bottom, e.g. Continue to Our Work. Leave blank to end the page here." },
-      { key: "continueTarget", label: "Continue scrolls to", type: "text", help: "The next section's anchor, e.g. #our-work." },
     ],
     makeDefault: () => ({
       anchor: "section",

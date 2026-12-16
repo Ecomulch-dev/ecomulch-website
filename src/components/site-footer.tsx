@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
-import { LeafMark } from "@/components/logo";
+import Image from "next/image";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { WHATSAPP_URL } from "@/lib/nav";
 import type { SiteSettings } from "@/lib/content/types";
@@ -69,12 +69,15 @@ export function SiteFooter({
       <div className="container-site relative grid grid-cols-2 gap-x-6 gap-y-10 pb-8 pt-12 lg:grid-cols-[1.25fr_0.85fr_0.95fr_1.1fr] lg:gap-8 lg:pt-14">
         {/* Company */}
         <div className="col-span-2 lg:col-span-1 lg:border-r lg:border-white/15 lg:pr-10">
-          <Link href="/" className="inline-flex items-center gap-3" aria-label="EcoMulch home">
-            <LeafMark className="h-[58px] w-[48px] text-white" />
-            <span className="flex flex-col leading-none">
-              <span className="text-[2.1rem] font-800 tracking-[-0.01em] text-white">EcoMulch</span>
-              <span className="mt-1 text-[0.82rem] font-700 text-white/90">Sustainable Urban Greening</span>
-            </span>
+          <Link href="/" className="inline-flex" aria-label="EcoMulch home">
+            <Image
+              src="/images/brand/ecomulch-logo-reversed.png"
+              alt="EcoMulch, Sustainable Urban Greening"
+              width={900}
+              height={304}
+              sizes="220px"
+              className="h-[68px] w-auto lg:h-[74px]"
+            />
           </Link>
           <p className="mt-6 max-w-[20rem] text-[1rem] leading-[1.5] text-white/85">
             {s?.footerTagline || DEFAULT_TAGLINE}

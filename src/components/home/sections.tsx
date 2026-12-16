@@ -1,18 +1,19 @@
 import Image from "@/components/smart-image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ChevronDown } from "lucide-react";
-import { LeafMark } from "@/components/logo";
+import { ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import type { IconComponent } from "@/components/icons";
 
 /*
- * Homepage sections (Homepage Design & Implementation Guide). The four
- * principal sections each fill roughly one viewport below the sticky header,
- * but grow with their content so nothing is ever clipped. Anchors (#about,
- * #our-work, #our-solutions) land below the header via scroll-padding-top.
+ * Homepage sections (Homepage Design & Implementation Guide). The welcome
+ * screen fills the viewport below the sticky header; About, Our Work and Our
+ * Solutions share one light-green background and the same gap between them.
+ * Anchors (#about, #our-work, #our-solutions) land below the header via
+ * scroll-padding-top.
  */
 
-const SCREEN = "md:min-h-[calc(100svh-var(--header-h))]";
+/** Light-green band shared by the three content sections; the gap between them is the bottom padding. */
+const BAND = "relative isolate overflow-hidden bg-sage pb-12 lg:pb-20 scroll-mt-6 lg:scroll-mt-10";
 
 /* ─────────────────────────── shared bits ─────────────────────────── */
 
@@ -34,25 +35,6 @@ function headingClass(hasEyebrow: boolean) {
   return hasEyebrow
     ? "mt-3 text-[2.1rem] font-800 leading-[1.08] tracking-[-0.02em] text-pine-deep sm:text-[2.7rem] lg:text-[clamp(2.9rem,3.9vw,3.9rem)]"
     : "mt-6 text-[2.6rem] font-800 leading-[1.04] tracking-[-0.025em] text-pine-deep sm:text-[3.4rem] lg:text-[clamp(3.6rem,4.6vw,5rem)]";
-}
-
-/** "Continue to …" prompt that guides the reader down to the next section. */
-function ContinueLink({ label, target }: { label?: string; target?: string }) {
-  if (!label || !target) return null;
-  return (
-    <div className="container-site flex items-center gap-5 pb-6 pt-2 md:pb-8">
-      <span aria-hidden="true" className="h-px flex-1 bg-pine-deep/20" />
-      <a
-        href={target}
-        className="group flex flex-col items-center gap-1.5 rounded-lg px-2 py-1 text-[1.1rem] font-800 text-pine transition-colors hover:text-pine-dark focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pine/30 lg:text-[1.3rem]"
-      >
-        <LeafMark className="h-8 w-7 text-pine" />
-        {label}
-        <ArrowDown className="h-6 w-6 transition-transform group-hover:translate-y-0.5" strokeWidth={2.2} />
-      </a>
-      <span aria-hidden="true" className="h-px flex-1 bg-pine-deep/20" />
-    </div>
-  );
 }
 
 /** Soft leaf spray used as a watermark in section corners. */
@@ -92,13 +74,11 @@ export function HomeLanding({
   imageAlt,
   title,
   buttons,
-  scrollLabel,
 }: {
   image: string;
   imageAlt: string;
   title: string;
   buttons: LandingButton[];
-  scrollLabel: string;
 }) {
   return (
     <section
@@ -117,7 +97,7 @@ export function HomeLanding({
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_55%_at_50%_48%,rgba(0,0,0,0.42),rgba(0,0,0,0.12)_70%,rgba(0,0,0,0.05))]" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-black/35 to-transparent" />
 
-      <div className="container-site flex flex-1 flex-col items-center justify-center pb-6 pt-12 text-center md:pt-16">
+      <div className="container-site flex flex-1 flex-col items-center justify-center py-12 text-center md:py-16">
         <h1 className="max-w-[20ch] text-[2.1rem] font-800 leading-[1.08] tracking-[-0.02em] !text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.45)] sm:text-[2.9rem] md:max-w-[18em] lg:text-[clamp(2.9rem,3.75vw,4rem)]">
           {title}
         </h1>
@@ -144,17 +124,6 @@ export function HomeLanding({
           </ul>
         </nav>
       </div>
-
-      <a
-        href={buttons[0]?.target ?? "#about"}
-        className="mx-auto mb-6 flex flex-col items-center gap-2 text-[1rem] text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]"
-      >
-        <span className="relative h-10 w-6 rounded-full border-2 border-white">
-          <span className="absolute left-1/2 top-2 h-2 w-1 -translate-x-1/2 rounded-full bg-white motion-safe:animate-bounce" />
-        </span>
-        {scrollLabel}
-        <ChevronDown className="h-5 w-5" strokeWidth={2.2} />
-      </a>
     </section>
   );
 }
@@ -171,8 +140,6 @@ export function HomeAbout({
   buttonHref,
   image,
   imageAlt,
-  continueLabel,
-  continueTarget,
 }: {
   id: string;
   eyebrow: string;
@@ -183,45 +150,45 @@ export function HomeAbout({
   buttonHref: string;
   image: string;
   imageAlt: string;
-  continueLabel?: string;
-  continueTarget?: string;
 }) {
+  const [first, ...rest] = paragraphs;
+  const body = "text-[1.04rem] leading-[1.5] text-ink-light sm:text-[1.15rem] lg:text-[1.28rem]";
   return (
-    <section id={id} className={`relative isolate flex flex-col overflow-hidden bg-cream ${SCREEN}`}>
-      <LeafSpray className="-left-16 bottom-0 -z-10 hidden h-72 w-auto -scale-x-100 text-pine/[0.05] md:block" />
-      <LeafSpray className="-right-10 bottom-0 -z-10 hidden h-56 w-auto text-pine/[0.05] md:block" />
+    <section id={id} className={`${BAND} pt-12 lg:pt-20`}>
+      <LeafSpray className="-left-16 bottom-10 -z-10 h-72 w-auto -scale-x-100 text-pine/[0.06]" />
+      <LeafSpray className="-right-10 -bottom-8 -z-10 hidden h-64 w-auto text-pine/[0.06] lg:block" />
 
-      <div className="relative isolate flex flex-1 flex-col">
-        {/* Mobile: the photo sits on top and fades into the cream content area. */}
-        <div className="relative h-72 w-full sm:h-96 md:absolute md:inset-y-0 md:right-0 md:-z-10 md:h-auto md:w-[58%]">
-          <Image src={image} alt={imageAlt} fill sizes="(max-width: 768px) 100vw, 58vw" className="object-cover object-[60%_center]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent from-55% to-cream md:hidden" />
-          <div className="absolute inset-0 hidden bg-gradient-to-r from-cream via-cream/60 via-25% to-transparent to-55% md:block" />
+      {/* Phones and tablets: the photo sits between the first and second paragraphs.
+          Desktop: text on the left, photo on the right. */}
+      <div className="container-site grid [grid-template-areas:'head'_'first'_'photo'_'rest'_'cta'] lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)] lg:gap-x-12 lg:[grid-template-areas:'head_photo'_'first_photo'_'rest_photo'_'cta_photo'_'._photo'] lg:[grid-template-rows:auto_auto_auto_auto_1fr] xl:gap-x-16">
+        <div className="[grid-area:head]">
+          <Kicker>{eyebrow}</Kicker>
+          <h2 className={headingClass(Boolean(eyebrow))}>{heading}</h2>
+          <p className="mt-5 text-[1.2rem] font-800 leading-[1.3] text-pine-deep sm:text-[1.45rem] lg:text-[1.7rem]">
+            {lead}
+          </p>
         </div>
-
-        <div className="container-site flex flex-1 items-center py-10 md:py-16">
-          <div className="max-w-[46rem] md:max-w-[52%]">
-            <Kicker>{eyebrow}</Kicker>
-            <h2 className={headingClass(Boolean(eyebrow))}>{heading}</h2>
-            <p className="mt-5 text-[1.2rem] font-800 leading-[1.3] text-pine-deep sm:text-[1.45rem] lg:text-[1.7rem]">
-              {lead}
-            </p>
-            <div className="mt-5 space-y-4 text-[1.04rem] leading-[1.5] text-ink-light sm:text-[1.15rem] lg:text-[1.28rem]">
-              {paragraphs.map((p) => (
-                <p key={p.slice(0, 20)}>{p}</p>
-              ))}
-            </div>
-            <Link
-              href={buttonHref}
-              className="group mt-8 inline-flex w-full items-center justify-center gap-4 rounded-full bg-pine px-9 py-4 text-[1.1rem] font-800 text-white shadow-md transition-colors hover:bg-pine-dark sm:w-auto lg:px-12 lg:py-5 lg:text-[1.35rem]"
-            >
-              {buttonLabel}
-              <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-1" strokeWidth={2.2} />
-            </Link>
+        {first && <p className={`mt-5 [grid-area:first] ${body}`}>{first}</p>}
+        <div className="relative mt-7 aspect-[5/3] overflow-hidden rounded-2xl shadow-[0_14px_30px_-18px_rgba(12,36,27,0.35)] [grid-area:photo] lg:mt-2 lg:aspect-[807/557] lg:self-start lg:rounded-3xl">
+          <Image src={image} alt={imageAlt} fill sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" />
+        </div>
+        {rest.length > 0 && (
+          <div className={`mt-7 space-y-4 [grid-area:rest] lg:mt-4 ${body}`}>
+            {rest.map((p) => (
+              <p key={p.slice(0, 20)}>{p}</p>
+            ))}
           </div>
+        )}
+        <div className="[grid-area:cta]">
+          <Link
+            href={buttonHref}
+            className="group mt-8 inline-flex w-full items-center justify-center gap-4 rounded-full bg-pine px-9 py-4 text-[1.1rem] font-800 text-white shadow-md transition-colors hover:bg-pine-dark sm:w-auto lg:px-12 lg:py-5 lg:text-[1.35rem]"
+          >
+            {buttonLabel}
+            <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-1" strokeWidth={2.2} />
+          </Link>
         </div>
       </div>
-      <ContinueLink label={continueLabel} target={continueTarget} />
     </section>
   );
 }
@@ -278,16 +245,12 @@ export function HomeCards({
   heading,
   intro,
   cards,
-  continueLabel,
-  continueTarget,
 }: {
   id: string;
   eyebrow: string;
   heading: string;
   intro: string;
   cards: HomeCard[];
-  continueLabel?: string;
-  continueTarget?: string;
 }) {
   const grouped = cards.some((c) => c.group?.trim());
   const groups = grouped
@@ -300,9 +263,9 @@ export function HomeCards({
       }, [])
     : null;
   return (
-    <section id={id} className={`relative isolate flex flex-col overflow-hidden border-t border-pine/10 bg-sage ${SCREEN}`}>
+    <section id={id} className={BAND}>
       <LeafSpray className="-right-10 -top-6 -z-10 h-[26rem] w-auto text-pine/[0.06]" />
-      <div className="container-site flex flex-1 flex-col justify-center py-12 md:py-14">
+      <div className="container-site">
         <Kicker>{eyebrow}</Kicker>
         <h2 className={`max-w-[22ch] ${headingClass(Boolean(eyebrow))}`}>{heading}</h2>
         <p className="mt-4 max-w-[62rem] text-[1.06rem] leading-[1.45] text-ink-light sm:text-[1.2rem] lg:text-[1.4rem]">
@@ -337,7 +300,6 @@ export function HomeCards({
           </ul>
         )}
       </div>
-      <ContinueLink label={continueLabel} target={continueTarget} />
     </section>
   );
 }

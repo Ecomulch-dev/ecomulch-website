@@ -683,7 +683,6 @@ function BlockView({ block, ctx }: { block: Block; ctx: RenderContext }) {
           imageAlt={s(d.imageAlt)}
           title={s(d.title)}
           buttons={buttons}
-          scrollLabel={s(d.scrollLabel) || "Scroll down to explore"}
         />
       );
     }
@@ -700,8 +699,6 @@ function BlockView({ block, ctx }: { block: Block; ctx: RenderContext }) {
           buttonHref={s(d.buttonHref) || "/who-we-are"}
           image={s(d.image) || "/images/home-about.jpg"}
           imageAlt={s(d.imageAlt)}
-          continueLabel={s(d.continueLabel)}
-          continueTarget={s(d.continueTarget)}
         />
       );
 
@@ -721,8 +718,6 @@ function BlockView({ block, ctx }: { block: Block; ctx: RenderContext }) {
             linkLabel: c.linkLabel || "Learn more",
             href: c.href || "/",
           }))}
-          continueLabel={s(d.continueLabel)}
-          continueTarget={s(d.continueTarget)}
         />
       );
 

@@ -52,7 +52,6 @@ export const SEED_PAGES: Record<string, Page> = {
             { label: "Our Work", target: "#our-work", tone: "mint", icon: "leaf-outline" },
             { label: "Our Solutions", target: "#our-solutions", tone: "blush", icon: "sprout" },
           ],
-          scrollLabel: "Scroll down to explore",
         },
       },
       {
@@ -72,8 +71,6 @@ export const SEED_PAGES: Record<string, Page> = {
           buttonHref: "/who-we-are",
           image: "/images/home-about.jpg",
           imageAlt: "Three members of the EcoMulch team in green uniforms working with mulch in a raised bed",
-          continueLabel: "Continue to Our Work",
-          continueTarget: "#our-work",
         },
       },
       {
@@ -110,8 +107,6 @@ export const SEED_PAGES: Record<string, Page> = {
               href: "/greening-urban-spaces",
             },
           ],
-          continueLabel: "Continue to Our Solutions",
-          continueTarget: "#our-solutions",
         },
       },
       {
