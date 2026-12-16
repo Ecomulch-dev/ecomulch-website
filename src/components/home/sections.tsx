@@ -207,31 +207,44 @@ export type HomeCard = {
 };
 
 /** One linked card in the homepage "Our Work" / "Our Solutions" grids. */
-function CardLink({ c, wide = false }: { c: HomeCard; wide?: boolean }) {
+function CardLink({ c, compact = false }: { c: HomeCard; compact?: boolean }) {
   return (
     <Link
       href={c.href}
       className="group flex h-full flex-col overflow-hidden rounded-2xl bg-[#fcfcfa] shadow-[0_2px_6px_rgba(12,36,27,0.05),0_14px_30px_-18px_rgba(12,36,27,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_4px_10px_rgba(12,36,27,0.06),0_24px_40px_-20px_rgba(12,36,27,0.35)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pine/40"
     >
-      <div className={`relative overflow-hidden ${wide ? "aspect-[539/230]" : "aspect-[486/222]"}`}>
+      {/* Our Solutions keeps its photos short so they never outweigh the text. */}
+      <div className={`relative overflow-hidden ${compact ? "aspect-[7/2] sm:aspect-[2/1] lg:aspect-[11/5]" : "aspect-[486/222]"}`}>
         <Image
           src={c.image}
           alt={c.imageAlt}
           fill
-          sizes={wide ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 33vw"}
+          sizes={compact ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" : "(max-width: 768px) 100vw, 33vw"}
           className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
         />
       </div>
-      <div className="flex flex-1 flex-col px-6 pb-6 pt-6 lg:px-8 lg:pt-7">
-        <h3 className="text-[1.4rem] font-800 leading-[1.15] tracking-[-0.01em] text-pine-deep lg:text-[1.75rem]">
+      <div className={`flex flex-1 flex-col px-6 pb-6 ${compact ? "pt-5 lg:px-6 xl:px-7" : "pt-6 lg:px-8 lg:pt-7"}`}>
+        <h3
+          className={`font-800 leading-[1.15] tracking-[-0.01em] text-pine-deep ${
+            compact ? "text-[1.35rem] lg:text-[1.35rem] xl:text-[1.6rem]" : "text-[1.4rem] lg:text-[1.75rem]"
+          }`}
+        >
           {c.title}
         </h3>
-        <p className="mt-3 flex-1 text-[1rem] leading-[1.45] text-ink-light lg:text-[1.2rem]">
+        <p
+          className={`mt-3 flex-1 leading-[1.45] text-ink-light ${
+            compact ? "text-[1rem] xl:text-[1.1rem]" : "text-[1rem] lg:text-[1.2rem]"
+          }`}
+        >
           {c.body}
         </p>
-        <span className="mt-5 flex items-center gap-3 text-[1.05rem] font-800 text-pine lg:text-[1.3rem]">
+        <span
+          className={`mt-5 flex items-center gap-3 font-800 text-pine ${
+            compact ? "text-[1.05rem] xl:text-[1.15rem]" : "text-[1.05rem] lg:text-[1.3rem]"
+          }`}
+        >
           {c.linkLabel}
-          <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1 lg:h-6 lg:w-6" strokeWidth={2.2} />
+          <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1 lg:h-6 lg:w-6" strokeWidth={2.2} />
           <span className="sr-only">about {c.title}</span>
         </span>
       </div>
@@ -273,17 +286,18 @@ export function HomeCards({
         </p>
 
         {groups ? (
-          <div className="mt-8 space-y-9 md:mt-10 md:space-y-12">
+          <div className={`mt-8 grid gap-9 md:mt-10 md:gap-12 ${groups.length > 1 ? "lg:grid-cols-2 lg:gap-x-6" : ""}`}>
             {groups.map((g) => (
-              <div key={g.name}>
-                <h3 className="flex items-center gap-4 text-[1.55rem] font-800 leading-[1.1] tracking-[-0.02em] text-pine-deep sm:gap-6 sm:text-[2rem] lg:text-[2.5rem]">
+              <div key={g.name} className="flex flex-col">
+                <h3 className="flex items-center gap-4 text-[1.55rem] font-800 leading-[1.1] tracking-[-0.02em] text-pine-deep sm:gap-6 sm:text-[2rem] lg:text-[clamp(1.9rem,2.6vw,2.5rem)]">
                   <span aria-hidden="true" className="h-[3px] w-10 shrink-0 rounded-full bg-pine sm:w-14" />
                   {g.name}
+                  <span aria-hidden="true" className="h-px flex-1 bg-pine/25 lg:hidden" />
                 </h3>
-                <ul className="mt-5 grid gap-5 md:grid-cols-2 md:gap-6">
+                <ul className="mt-5 grid flex-1 gap-5 sm:grid-cols-2 md:gap-6 lg:gap-5 xl:gap-6">
                   {g.cards.map((c) => (
                     <li key={c.href + c.title}>
-                      <CardLink c={c} wide />
+                      <CardLink c={c} compact />
                     </li>
                   ))}
                 </ul>

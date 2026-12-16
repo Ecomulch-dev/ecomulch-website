@@ -29,7 +29,8 @@ import { PageHero } from "@/components/ui/page-hero";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { IntroSection } from "@/components/ui/intro-section";
 import { resolveIcon } from "@/lib/content/icon-registry";
-import { HomeAbout, HomeCards, HomeLanding, HomeTalk } from "@/components/home/sections";
+import { HomeAbout, HomeCards, HomeLanding, HomeTalk, LeafSpray } from "@/components/home/sections";
+import { TeamHero } from "@/components/who/team-hero";
 import { ExploreHub, IntroHero } from "@/components/section/explore";
 import { rich } from "@/lib/content/rich";
 import type { IconComponent } from "@/components/icons";
@@ -294,40 +295,18 @@ function BlockView({ block, ctx }: { block: Block; ctx: RenderContext }) {
       );
     }
 
-    case "team-hero": {
+    case "team-hero":
       return (
-        <section className="relative isolate overflow-hidden bg-[#1d2413]">
-          <Image
-            src={s(d.image) || "/images/who-hero.jpg"}
-            alt={s(d.imageAlt)}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-top"
-          />
-          <div className="hero-team-overlay absolute inset-0" />
-          <div className="container-page relative flex h-[clamp(400px,28.5vw,560px)] flex-col items-center justify-end pb-[clamp(2rem,2.2vw,3rem)] text-center">
-            <h1 className="text-shadow-hero max-w-[52rem] text-[1.9rem] font-700 leading-[1.18] tracking-[-0.015em] !text-white sm:text-[2.6rem] lg:text-[clamp(2.6rem,3.15vw,3.5rem)]">
-              {s(d.heading)}
-            </h1>
-            {s(d.ctaLabel) && (
-              <Link
-                href={s(d.ctaHref) || "#explore"}
-                className="group mt-4 inline-flex flex-col items-center text-[1.35rem] font-700 text-[#7cd96f] transition-colors hover:text-[#a5ec9f] sm:text-[1.65rem]"
-              >
-                <span className="text-shadow-hero">{s(d.ctaLabel)}</span>
-                <span className="mt-3 h-[3px] w-20 bg-brand-500 transition-all duration-300 group-hover:w-28" />
-              </Link>
-            )}
-          </div>
-        </section>
+        <TeamHero
+          image={s(d.image) || "/images/who-hero-team-sharp.jpg"}
+          imageAlt={s(d.imageAlt)}
+          mobileImage={s(d.mobileImage)}
+          heading={s(d.heading)}
+        />
       );
-    }
 
     case "pillar-cards": {
       const items = list<{
-        image?: string;
-        imageAlt?: string;
         icon?: string;
         eyebrow?: string;
         title?: string;
@@ -335,47 +314,44 @@ function BlockView({ block, ctx }: { block: Block; ctx: RenderContext }) {
         cta?: string;
         href?: string;
       }>(d.items);
+      const heading = s(d.heading);
       return (
-        <section id="explore" className="scroll-mt-24 bg-surface pb-24 pt-8">
-          <div className="container-page grid gap-6 xl:grid-cols-3 xl:gap-[22px]">
+        <section id="explore" className="relative isolate scroll-mt-24 overflow-hidden bg-sage pb-16 pt-10 lg:pb-24 lg:pt-14">
+          <LeafSpray className="-left-12 -top-4 -z-10 h-56 w-auto -scale-x-100 text-pine/[0.07] lg:h-72" />
+          <LeafSpray className="-right-12 -top-4 -z-10 h-56 w-auto text-pine/[0.07] lg:h-72" />
+          {heading && (
+            <div className="container-page text-center">
+              <h2 className="text-[2rem] font-800 leading-[1.1] tracking-[-0.02em] text-brand-600 sm:text-[2.4rem] lg:text-[clamp(2.4rem,3vw,3.1rem)]">
+                {heading}
+              </h2>
+              <span aria-hidden="true" className="mx-auto mt-4 block h-[3px] w-20 rounded-full bg-brand-600" />
+            </div>
+          )}
+          <div className={`container-page grid gap-5 lg:grid-cols-3 lg:gap-6 ${heading ? "mt-8 lg:mt-10" : ""}`}>
             {items.map((p, i) => {
               const Icon = resolveIcon(p.icon);
+              const Title = heading ? "h3" : "h2";
               return (
                 <article
                   key={i}
-                  className="group flex flex-col overflow-hidden rounded-lg bg-white shadow-[0_1px_3px_rgba(12,40,82,0.06),0_6px_18px_-8px_rgba(12,40,82,0.12)] transition-shadow duration-300 hover:shadow-[0_2px_4px_rgba(12,40,82,0.08),0_16px_32px_-14px_rgba(12,40,82,0.22)] sm:flex-row"
+                  className="flex flex-col rounded-2xl bg-white px-6 pb-6 pt-6 shadow-[0_2px_6px_rgba(12,36,27,0.05),0_14px_30px_-18px_rgba(12,36,27,0.25)] lg:px-8 lg:pb-7 lg:pt-7"
                 >
-                  <div className="relative h-56 w-full shrink-0 overflow-hidden sm:h-auto sm:w-[42%]">
-                    <Image
-                      src={p.image || "/images/card-origin.jpg"}
-                      alt={p.imageAlt || ""}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 240px"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col px-6 pb-3 pt-5 sm:min-h-[337px]">
-                    <p className="flex items-center gap-2.5 text-[0.8rem] font-700 uppercase tracking-[0.01em] text-brand-600">
-                      <Icon className="h-[26px] w-[26px]" strokeWidth={2.4} />
-                      {p.eyebrow}
-                    </p>
-                    <h2 className="mt-2.5 text-[1.5rem] font-700 leading-[1.18] tracking-[-0.01em] text-ink">
-                      {p.title}
-                    </h2>
-                    <p className="mt-3.5 flex-1 text-[0.85rem] leading-[1.62] text-ink-light">
-                      {p.body}
-                    </p>
-                    <Link
-                      href={p.href || "/"}
-                      className="mb-3 mt-4 inline-flex w-fit items-center gap-4 whitespace-nowrap rounded-[4px] border-[1.5px] border-brand-500 px-4 py-[7px] text-[0.95rem] font-700 text-brand-600 transition-colors hover:bg-brand-50"
-                    >
-                      {p.cta}
-                      <ArrowRight
-                        className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
-                        strokeWidth={2.2}
-                      />
-                    </Link>
-                  </div>
+                  <p className="flex items-center gap-3 text-[0.9rem] font-800 uppercase tracking-[0.02em] text-brand-600">
+                    <Icon className="h-7 w-7 shrink-0" strokeWidth={2.2} />
+                    {p.eyebrow}
+                  </p>
+                  <Title className="mt-3 text-[1.7rem] font-800 leading-[1.12] tracking-[-0.015em] text-ink lg:text-[clamp(1.6rem,2.05vw,2rem)]">
+                    {p.title}
+                  </Title>
+                  <p className="mt-3 flex-1 text-[1rem] leading-[1.5] text-ink-light lg:text-[1.05rem]">{p.body}</p>
+                  <Link
+                    href={p.href || "/"}
+                    className="group mt-5 inline-flex w-fit items-center gap-2.5 text-[1.1rem] font-800 text-brand-600 transition-colors hover:text-brand-700"
+                  >
+                    {p.cta}
+                    <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={2.4} />
+                    <span className="sr-only">: {p.title}</span>
+                  </Link>
                 </article>
               );
             })}

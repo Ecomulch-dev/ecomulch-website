@@ -204,28 +204,27 @@ export const BLOCK_SCHEMAS: Record<string, BlockSchema> = {
   "team-hero": {
     type: "team-hero",
     label: "Team hero",
-    description: "Full-width photo with a centred headline and a scroll link.",
+    description: "Full-width team photo with the headline over it. Phones can show a different photo.",
     fields: [
-      { key: "image", label: "Background photo", type: "image" },
+      { key: "image", label: "Photo (desktop)", type: "image", help: "A wide photo. Shown on tablets and computers." },
+      { key: "mobileImage", label: "Photo (phones)", type: "image", help: "Optional. A taller photo for phones; leave blank to use the desktop photo." },
       { key: "imageAlt", label: "Photo description", type: "text" },
       { key: "heading", label: "Headline", type: "textarea" },
-      { key: "ctaLabel", label: "Link text", type: "text" },
-      { key: "ctaHref", label: "Link target", type: "url", help: "Use #explore to scroll to the section below." },
     ],
     makeDefault: () => ({
-      image: "/images/who-hero.jpg",
+      image: "/images/who-hero-team-sharp.jpg",
+      mobileImage: "",
       imageAlt: "The EcoMulch team",
       heading: "A short, centred headline.",
-      ctaLabel: "Discover our story",
-      ctaHref: "#explore",
     }),
   },
 
   "pillar-cards": {
     type: "pillar-cards",
     label: "Pillar cards",
-    description: "A row of horizontal photo-and-text cards with an outlined button.",
+    description: "A heading over a row of text cards, each with an icon, label and link.",
     fields: [
+      { key: "heading", label: "Section heading", type: "text", help: "Optional, e.g. Discover Our Story." },
       {
         key: "items",
         label: "Cards",
@@ -233,22 +232,19 @@ export const BLOCK_SCHEMAS: Record<string, BlockSchema> = {
         itemLabel: "card",
         maxItems: 4,
         itemFields: [
-          { key: "image", label: "Photo", type: "image" },
-          { key: "imageAlt", label: "Photo description", type: "text" },
           { key: "icon", label: "Icon", type: "icon" },
           { key: "eyebrow", label: "Small label", type: "text" },
           { key: "title", label: "Title", type: "text" },
           { key: "body", label: "Description", type: "textarea" },
-          { key: "cta", label: "Button text", type: "text" },
-          { key: "href", label: "Button link", type: "url" },
+          { key: "cta", label: "Link text", type: "text" },
+          { key: "href", label: "Link target", type: "url" },
         ],
       },
     ],
     makeDefault: () => ({
+      heading: "Discover Our Story",
       items: [
         {
-          image: "/images/card-origin.jpg",
-          imageAlt: "Photo",
           icon: "leaf-outline",
           eyebrow: "Our Origin",
           title: "How We Started",

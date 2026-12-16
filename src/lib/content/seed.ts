@@ -120,11 +120,11 @@ export const SEED_PAGES: Record<string, Page> = {
           cards: [
             {
               group: "Organic Soil Cover",
-              image: "/images/home-sol-mulch-clean.jpg",
-              imageAlt: "A plant growing through a layer of organic mulch",
+              image: "/images/home-sol-mulch-bed.jpg",
+              imageAlt: "A planted bed covered with reddish-brown organic mulch beside a white wall",
               title: "Organic Mulches",
               body: "Protect exposed soil and improve growing conditions with organic mulches made from recovered green waste.",
-              linkLabel: "Explore organic mulches",
+              linkLabel: "Explore",
               href: "/organic-soil-cover/our-response/organic-mulches",
             },
             {
@@ -133,7 +133,7 @@ export const SEED_PAGES: Record<string, Page> = {
               imageAlt: "A leafy plant in a planter finished with an organic topping",
               title: "Organic Planter Toppings",
               body: "Give your planters a natural finishing layer that enhances their appearance and helps protect the growing medium.",
-              linkLabel: "Explore planter toppings",
+              linkLabel: "Explore",
               href: "/organic-soil-cover/our-response/planter-toppings",
             },
             {
@@ -142,7 +142,7 @@ export const SEED_PAGES: Record<string, Page> = {
               imageAlt: "Potted indoor plants on a sunny patio",
               title: "Curated Indoor & Patio Plants",
               body: "Discover curated plants and arrangements suited to your home, patio or balcony and growing conditions.",
-              linkLabel: "Explore our plants",
+              linkLabel: "Explore",
               href: "/greening-urban-spaces/what-we-offer/curated-plants",
             },
             {
@@ -151,7 +151,7 @@ export const SEED_PAGES: Record<string, Page> = {
               imageAlt: "A flower bed full of pink and white flowers",
               title: "Flower Bed Transformations",
               body: "Bring new life to ordinary or struggling flower beds through thoughtful design, plant selection and care.",
-              linkLabel: "Explore flower bed transformations",
+              linkLabel: "Explore",
               href: "/greening-urban-spaces/what-we-offer/flower-beds",
             },
           ],
@@ -169,23 +169,20 @@ export const SEED_PAGES: Record<string, Page> = {
         id: "wwa-hero",
         type: "team-hero",
         data: {
-          image: "/images/who-hero.jpg",
-          imageAlt:
-            "The EcoMulch team standing together in a garden, wearing EcoMulch T-shirts",
+          image: "/images/who-hero-team-sharp.jpg",
+          mobileImage: "/images/who-hero-team-mobile.jpg",
+          imageAlt: "The EcoMulch team standing together in their green EcoMulch overalls",
           heading:
             "We are a sustainable urban greening company based in Kiambu, Kenya.",
-          ctaLabel: "Discover our story",
-          ctaHref: "#explore",
         },
       },
       {
         id: "wwa-pillars",
         type: "pillar-cards",
         data: {
+          heading: "Discover Our Story",
           items: [
             {
-              image: "/images/card-origin.jpg",
-              imageAlt: "Hands holding a pile of shredded mulch",
               icon: "leaf-outline",
               eyebrow: "Our Origin",
               title: "How We Started",
@@ -194,9 +191,6 @@ export const SEED_PAGES: Record<string, Page> = {
               href: "/who-we-are/how-we-started",
             },
             {
-              image: "/images/card-why.jpg",
-              imageAlt:
-                "A green, tree-filled suburb with a city skyline at sunset",
               icon: "heart-outline",
               eyebrow: "Why It Matters",
               title: "Our Why",
@@ -205,8 +199,6 @@ export const SEED_PAGES: Record<string, Page> = {
               href: "/who-we-are/our-why",
             },
             {
-              image: "/images/card-approach.jpg",
-              imageAlt: "Dense planting with purple flower spikes",
               icon: "approach",
               eyebrow: "Our Approach",
               title: "Sustainable Urban Greening Principles",
