@@ -738,7 +738,19 @@ function BlockView({ block, ctx }: { block: Block; ctx: RenderContext }) {
       const paragraphs = list<{ text?: string }>(d.paragraphs).map(
         (p) => p.text || "",
       );
-      return <IntroSection lead={s(d.lead)} paragraphs={paragraphs} />;
+      // Sections saved before these fields existed keep the original wording.
+      const or = (v: unknown, fallback: string) => (v === undefined ? fallback : s(v));
+      return (
+        <IntroSection
+          lead={s(d.lead)}
+          paragraphs={paragraphs}
+          boxText={or(d.boxText, "We're preparing more detail for this page. In the meantime, reach out and we'll gladly tell you more.")}
+          boxButton={or(d.boxButton, "Chat with us")}
+          linkLabel={or(d.linkLabel, "Meet the team behind EcoMulch")}
+          linkHref={or(d.linkHref, "/who-we-are")}
+          whatsappUrl={ctx.whatsappUrl}
+        />
+      );
     }
 
     default:

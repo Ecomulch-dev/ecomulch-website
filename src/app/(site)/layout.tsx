@@ -33,7 +33,7 @@ export default async function SiteLayout({
   return (
     <html lang="en" className={nunito.variable}>
       <body className="flex min-h-screen flex-col">
-        <SiteHeader nav={settings.nav} whatsappUrl={waUrl} />
+        <SiteHeader nav={settings.nav} whatsappUrl={waUrl} settings={settings} />
         <main className="flex-1">{children}</main>
         <SiteFooter whatsappUrl={waUrl} settings={settings} />
       </body>

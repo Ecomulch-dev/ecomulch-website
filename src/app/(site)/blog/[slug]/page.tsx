@@ -17,6 +17,8 @@ import {
 } from "@/lib/blog/articles";
 import { getTheme } from "@/lib/blog/themes";
 import { loadArticles } from "@/lib/blog/store";
+import { getSettings } from "@/lib/content/store";
+import { siteText } from "@/lib/content/site-text";
 import { isAuthenticated } from "@/lib/admin-session";
 
 type Params = {
@@ -125,6 +127,7 @@ export default async function ArticlePage({ params, searchParams }: Params) {
   const { preview: previewParam } = await searchParams;
   const { all, article: a, preview } = await resolve(slug, previewParam === "1");
   if (!a) notFound();
+  const settings = await getSettings();
 
   const primary = getTheme(a.primaryTheme)!;
   const themes = articleThemes(a);
@@ -271,7 +274,7 @@ export default async function ArticlePage({ params, searchParams }: Params) {
                   href="/blog#articles"
                   className="group mt-4 flex items-center justify-center gap-2 rounded-md border-[1.5px] border-brand-600 px-4 py-2.5 text-[0.9rem] font-700 text-brand-700 transition-colors hover:bg-brand-50"
                 >
-                  Explore More Articles
+                  {siteText(settings, "blogMoreHeading")}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={2.2} />
                 </Link>
               </div>

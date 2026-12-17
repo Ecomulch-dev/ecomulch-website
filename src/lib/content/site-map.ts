@@ -43,7 +43,7 @@ export const SITE_MAP: SiteMapEntry[] = [
   { slug: "who-we-are", title: "Who We Are", path: "/who-we-are", group: "Who We Are", kind: "blocks" },
   content("/who-we-are/how-we-started", "How We Started", "Who We Are"),
   content("/who-we-are/our-why", "Our Why", "Who We Are"),
-  content("/who-we-are/principles", "Greening Principles", "Who We Are"),
+  content("/who-we-are/principles", "Our Approach", "Who We Are"),
 
   { slug: "recycling-green-waste", title: "Recycling Green Waste", path: "/recycling-green-waste", group: "Recycling Green Waste", kind: "blocks" },
   content("/recycling-green-waste/the-challenge", "The Green Waste Challenge", "Recycling Green Waste"),

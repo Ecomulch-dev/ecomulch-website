@@ -1,6 +1,8 @@
 import Image from "@/components/smart-image";
 import Link from "next/link";
 import { ArrowRight, Globe, Leaf, Users } from "lucide-react";
+import { getSettings } from "@/lib/content/store";
+import { siteText } from "@/lib/content/site-text";
 import type { IconComponent } from "@/components/icons";
 
 /*
@@ -490,11 +492,13 @@ export function CtaBand({
  * People · Plants · A Greener Tomorrow — the brand line that closes every page
  * in these two sections.
  */
-export function ValuesStrip() {
+export async function ValuesStrip() {
+  // Wording is edited in Site settings › Site text › Brand strip.
+  const settings = await getSettings();
   const items = [
-    { icon: Users, label: "People" },
-    { icon: Leaf, label: "Plants" },
-    { icon: Globe, label: "A Greener Tomorrow" },
+    { icon: Users, label: siteText(settings, "valuesOne") },
+    { icon: Leaf, label: siteText(settings, "valuesTwo") },
+    { icon: Globe, label: siteText(settings, "valuesThree") },
   ];
   return (
     <aside aria-label="EcoMulch values" className="mt-16 border-t border-line bg-surface-crumb">
@@ -502,7 +506,7 @@ export function ValuesStrip() {
         <ul className="flex flex-wrap items-center justify-center gap-y-3">
           {items.map((it, i) => (
             <li
-              key={it.label}
+              key={i}
               className={`flex items-center gap-2.5 px-4 text-[0.95rem] text-ink sm:px-6 ${
                 i === 0 ? "sm:pl-0" : "border-l border-line"
               }`}
@@ -514,7 +518,7 @@ export function ValuesStrip() {
         </ul>
         <p className="flex items-center gap-4 text-center text-[0.92rem] text-brand-600">
           <span className="hidden h-px w-8 bg-brand-500 md:block" />
-          From Organic Resources to Thriving Urban Spaces
+          {siteText(settings, "valuesTagline")}
         </p>
       </div>
     </aside>

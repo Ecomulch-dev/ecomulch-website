@@ -56,6 +56,15 @@ export type SiteSettings = {
   linkedinUrl?: string;
   youtubeUrl?: string;
   facebookUrl?: string;
+  /** Header logo; blank = the built-in EcoMulch logo. */
+  logo?: string;
+  /** Footer logo (light lettering for the dark footer); blank = built-in. */
+  footerLogo?: string;
+  /** Footer link columns; empty = the built-in lists. */
+  footerExplore?: LinkValue[];
+  footerSolutions?: LinkValue[];
+  /** Small shared wording, keyed as in site-text.ts. */
+  text?: Record<string, string>;
   updatedAt?: string;
 };
 

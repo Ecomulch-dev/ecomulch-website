@@ -12,7 +12,7 @@ export default async function ArticlesPage() {
   const published = all.filter((a) => a.status === "published");
 
   return (
-    <div className="mx-auto max-w-5xl p-8">
+    <div className="mx-auto max-w-5xl px-4 py-6 sm:p-8">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-700 text-ink">Blog articles</h1>

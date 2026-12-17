@@ -385,7 +385,7 @@ export const BLOCK_SCHEMAS: Record<string, BlockSchema> = {
   "values-strip": {
     type: "values-strip",
     label: "Values strip",
-    description: "The People · Plants · A Greener Tomorrow closing strip.",
+    description: "The People · Plants · A Greener Tomorrow closing strip. Its wording is edited in Site settings › Site text.",
     fields: [],
     makeDefault: () => ({}),
   },
@@ -449,10 +449,18 @@ export const BLOCK_SCHEMAS: Record<string, BlockSchema> = {
         itemLabel: "paragraph",
         itemFields: [{ key: "text", label: "Text", type: "textarea" }],
       },
+      { key: "boxText", label: "Contact box text", type: "textarea", help: "Leave blank to hide the contact box." },
+      { key: "boxButton", label: "Contact box button", type: "text" },
+      { key: "linkLabel", label: "Link under the box", type: "text", help: "Leave blank to hide the link." },
+      { key: "linkHref", label: "Link target", type: "url" },
     ],
     makeDefault: () => ({
       lead: "A larger opening sentence.",
       paragraphs: [{ text: "A paragraph of body text." }],
+      boxText: "We're preparing more detail for this page. In the meantime, reach out and we'll gladly tell you more.",
+      boxButton: "Chat with us",
+      linkLabel: "Meet the team behind EcoMulch",
+      linkHref: "/who-we-are",
     }),
   },
   "intro-hero": {

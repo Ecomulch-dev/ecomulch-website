@@ -175,7 +175,7 @@ export function ArticleEditor({
   const linkable = others.filter((o) => o.slug !== a.slug);
 
   return (
-    <div className="mx-auto max-w-3xl p-8 pb-32">
+    <div className="mx-auto max-w-3xl px-4 pb-32 pt-6 sm:p-8 sm:pb-32">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs font-700 uppercase tracking-wider text-slate-400">Blog article</p>
@@ -543,7 +543,7 @@ export function ArticleEditor({
         )}
       </div>
 
-      <div className="fixed bottom-0 left-64 right-0 border-t border-line bg-white/95 px-8 py-3 backdrop-blur">
+      <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-line bg-white/95 px-4 py-3 sm:px-8 lg:left-64 backdrop-blur">
         <div className="mx-auto max-w-3xl">
           {msg && (
             <div className={`mb-2 text-sm ${msg.kind === "ok" ? "text-brand-700" : "text-rust-600"}`}>

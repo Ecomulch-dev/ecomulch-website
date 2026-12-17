@@ -11,6 +11,15 @@ import {
   Check,
 } from "lucide-react";
 import type { LinkValue, SiteSettings } from "@/lib/content/types";
+import { FieldInput } from "@/components/admin/field-inputs";
+import { SITE_TEXT } from "@/lib/content/site-text";
+
+const LINK_ITEM_FIELDS = [
+  { key: "label", label: "Text", type: "text" as const },
+  { key: "href", label: "Link target", type: "url" as const },
+];
+
+const TEXT_GROUPS = Array.from(new Set(SITE_TEXT.map((t) => t.group)));
 
 const inputCls =
   "w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-200";
@@ -103,7 +112,7 @@ export function SettingsEditor({ settings }: { settings: SiteSettings }) {
   }
 
   return (
-    <div className="mx-auto max-w-3xl p-8 pb-32">
+    <div className="mx-auto max-w-3xl px-4 pb-32 pt-6 sm:p-8 sm:pb-32">
       <header className="mb-6">
         <h1 className="font-display text-3xl font-700 text-ink">Site settings</h1>
         <p className="text-sm text-slate-400">
@@ -250,9 +259,74 @@ export function SettingsEditor({ settings }: { settings: SiteSettings }) {
           </div>
         </Card>
 
+        <Card title="Logos">
+          <FieldInput
+            def={{ key: "logo", label: "Header logo", type: "image", help: "Leave empty to use the standard EcoMulch logo." }}
+            value={s.logo ?? ""}
+            onChange={(v) => set("logo", String(v ?? ""))}
+          />
+          <FieldInput
+            def={{
+              key: "footerLogo",
+              label: "Footer logo",
+              type: "image",
+              help: "Shown on the dark green footer, so use a version with light lettering. Leave empty for the standard one.",
+            }}
+            value={s.footerLogo ?? ""}
+            onChange={(v) => set("footerLogo", String(v ?? ""))}
+          />
+        </Card>
+
+        <Card title="Footer links">
+          <FieldInput
+            def={{
+              key: "footerExplore",
+              label: "First link column",
+              type: "list",
+              itemLabel: "link",
+              itemFields: LINK_ITEM_FIELDS,
+              help: "Its heading is under Site text › Footer. Remove every link to go back to the standard list.",
+            }}
+            value={s.footerExplore ?? []}
+            onChange={(v) => set("footerExplore", v as LinkValue[])}
+          />
+          <FieldInput
+            def={{
+              key: "footerSolutions",
+              label: "Second link column",
+              type: "list",
+              itemLabel: "link",
+              itemFields: LINK_ITEM_FIELDS,
+            }}
+            value={s.footerSolutions ?? []}
+            onChange={(v) => set("footerSolutions", v as LinkValue[])}
+          />
+        </Card>
+
+        <Card title="Site text">
+          <p className="-mt-2 text-sm text-muted">
+            Small bits of wording used on many pages. Clear a box to go back to the standard wording.
+          </p>
+          {TEXT_GROUPS.map((group) => (
+            <fieldset key={group} className="space-y-3 rounded-xl border border-line bg-surface-tint p-4">
+              <legend className="px-1 text-xs font-700 uppercase tracking-wider text-muted">{group}</legend>
+              {SITE_TEXT.filter((t) => t.group === group).map((t) => (
+                <Field
+                  key={t.key}
+                  label={t.label}
+                  help={"help" in t ? t.help : undefined}
+                  value={s.text?.[t.key] || t.value}
+                  onChange={(v) => set("text", { ...(s.text ?? {}), [t.key]: v })}
+                  textarea={"long" in t}
+                />
+              ))}
+            </fieldset>
+          ))}
+        </Card>
+
       </div>
 
-      <div className="fixed bottom-0 left-64 right-0 border-t border-line bg-white/90 px-8 py-3 backdrop-blur">
+      <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-line bg-white/90 px-4 py-3 sm:px-8 lg:left-64 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4">
           <p className="text-sm">
             {error ? (

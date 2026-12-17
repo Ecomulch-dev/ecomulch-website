@@ -7,6 +7,9 @@ import { Menu, X } from "lucide-react";
 import { navItems as defaultNav, WHATSAPP_URL } from "@/lib/nav";
 import { Logo } from "@/components/logo";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
+import { siteText } from "@/lib/content/site-text";
+import { parseImageValue } from "@/lib/image-value";
+import type { SiteSettings } from "@/lib/content/types";
 
 type NavLink = { label: string; href: string };
 
@@ -27,9 +30,11 @@ function activeHref(pathname: string, items: NavLink[]) {
 export function SiteHeader({
   nav,
   whatsappUrl,
+  settings,
 }: {
   nav?: NavLink[];
   whatsappUrl?: string;
+  settings?: SiteSettings;
 }) {
   const navItems: NavLink[] = nav && nav.length > 0 ? nav : defaultNav;
   const waUrl = whatsappUrl || WHATSAPP_URL;
@@ -58,7 +63,7 @@ export function SiteHeader({
       }`}
     >
       <div className="container-page flex h-[76px] items-center justify-between gap-4 lg:h-[88px] lg:gap-3 lg:px-5 xl:gap-4 xl:px-10">
-        <Logo />
+        <Logo src={parseImageValue(settings?.logo).src} />
 
         <nav
           className="hidden h-full items-center gap-[11px] lg:flex xl:gap-[18px] 2xl:gap-9"
@@ -94,8 +99,8 @@ export function SiteHeader({
           >
             <WhatsAppIcon className="h-5 w-5 shrink-0 sm:h-6 sm:w-6 xl:h-8 xl:w-8" />
             <span className="flex flex-col text-left text-[0.62rem] font-600 leading-[1.2] sm:text-[0.74rem] xl:text-[0.92rem] 2xl:text-[0.95rem]">
-              <span>Chat with us</span>
-              <span>on WhatsApp</span>
+              <span>{siteText(settings, "headerWhatsappTop")}</span>
+              <span>{siteText(settings, "headerWhatsappBottom")}</span>
             </span>
           </a>
 
@@ -141,7 +146,7 @@ export function SiteHeader({
             className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-4 py-3 text-sm font-semibold text-white"
           >
             <WhatsAppIcon className="h-[18px] w-[18px]" />
-            Chat with us on WhatsApp
+            {siteText(settings, "menuWhatsapp")}
           </a>
         </nav>
       </div>

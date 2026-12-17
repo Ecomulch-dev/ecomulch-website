@@ -61,6 +61,8 @@ const config: Config = {
           crumb: "#f6f9f5",
         },
         line: "#e1e8e3",
+        // Secondary text in the admin (hints, counts, dates): 5.7:1 on white.
+        muted: "#56675e",
         // Footer: deep forest green + green-tinted neutrals
         // Homepage palette (deeper pine greens from the homepage mockups)
         pine: {
@@ -131,8 +133,19 @@ const config: Config = {
         go: "0 3px 8px -3px rgba(8, 105, 47, 0.55)",
         hair: "0 1px 3px rgba(12, 36, 27, 0.05)",
         card: "0 1px 2px rgba(16, 40, 24, 0.04), 0 8px 24px -12px rgba(16, 40, 24, 0.18)",
+        bar: "0 6px 24px -18px rgba(12, 36, 27, 0.45)",
+        soft: "0 1px 2px rgba(12, 36, 27, 0.04), 0 18px 40px -28px rgba(12, 36, 27, 0.35)",
         "card-hover":
           "0 2px 4px rgba(16, 40, 24, 0.06), 0 20px 40px -18px rgba(16, 40, 24, 0.28)",
+      },
+      transitionDuration: {
+        // Long, soft fills for the admin's progress bars and rings.
+        fill: "1200ms",
+        "fill-slow": "1400ms",
+      },
+      transitionTimingFunction: {
+        // Fast start, long soft landing.
+        "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
       },
       keyframes: {
         "fade-up": {

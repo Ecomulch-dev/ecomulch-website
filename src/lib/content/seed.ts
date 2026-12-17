@@ -32,6 +32,23 @@ export const SEED_SETTINGS: SiteSettings = {
   linkedinUrl: "https://www.linkedin.com/company/ecomulchke/",
   youtubeUrl: "",
   facebookUrl: "https://www.facebook.com/share/12Dio55q9hD/",
+  logo: "",
+  footerLogo: "",
+  footerExplore: [
+    { label: "Home", href: "/" },
+    { label: "Who We Are", href: "/who-we-are" },
+    { label: "Recycling Green Waste", href: "/recycling-green-waste" },
+    { label: "Organic Soil Cover", href: "/organic-soil-cover" },
+    { label: "Greening Urban Spaces", href: "/greening-urban-spaces" },
+    { label: "Blog", href: "/blog" },
+  ],
+  footerSolutions: [
+    { label: "Organic Mulches", href: "/organic-soil-cover/our-response/organic-mulches" },
+    { label: "Planter Toppings", href: "/organic-soil-cover/our-response/planter-toppings" },
+    { label: "Flower Bed Transformations", href: "/greening-urban-spaces/what-we-offer/flower-beds" },
+    { label: "Indoor & Patio Plants", href: "/greening-urban-spaces/what-we-offer/curated-plants" },
+  ],
+  text: {},
 };
 
 export const SEED_PAGES: Record<string, Page> = {

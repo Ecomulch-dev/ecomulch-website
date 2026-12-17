@@ -11,9 +11,9 @@ export default async function CmsLayout({
   if (!(await isAuthenticated())) redirect("/admin/login");
 
   return (
-    <div className="flex min-h-screen">
+    <div className="min-h-screen lg:flex">
       <AdminSidebar pages={listPages()} />
-      <div className="flex-1 overflow-x-hidden">{children}</div>
+      <div className="min-w-0 flex-1 overflow-x-hidden">{children}</div>
     </div>
   );
 }

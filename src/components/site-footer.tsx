@@ -4,8 +4,10 @@ import Image from "next/image";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { WHATSAPP_URL } from "@/lib/nav";
 import type { SiteSettings } from "@/lib/content/types";
+import { siteText } from "@/lib/content/site-text";
+import { parseImageValue } from "@/lib/image-value";
 
-const explore = [
+const EXPLORE = [
   { label: "Home", href: "/" },
   { label: "Who We Are", href: "/who-we-are" },
   { label: "Recycling Green Waste", href: "/recycling-green-waste" },
@@ -14,7 +16,7 @@ const explore = [
   { label: "Blog", href: "/blog" },
 ];
 
-const solutions = [
+const SOLUTIONS = [
   { label: "Organic Mulches", href: "/organic-soil-cover/our-response/organic-mulches" },
   { label: "Planter Toppings", href: "/organic-soil-cover/our-response/planter-toppings" },
   { label: "Flower Bed Transformations", href: "/greening-urban-spaces/what-we-offer/flower-beds" },
@@ -60,6 +62,9 @@ export function SiteFooter({
     { href: s?.youtubeUrl, label: "YouTube", Icon: Youtube },
     { href: s?.facebookUrl, label: "Facebook", Icon: Facebook },
   ].filter((x) => x.href);
+  const explore = s?.footerExplore?.length ? s.footerExplore : EXPLORE;
+  const solutions = s?.footerSolutions?.length ? s.footerSolutions : SOLUTIONS;
+  const footerLogo = parseImageValue(s?.footerLogo).src;
   const phone = s?.phone?.trim();
   const email = s?.email?.trim();
 
@@ -70,14 +75,19 @@ export function SiteFooter({
         {/* Company */}
         <div className="col-span-2 lg:col-span-1 lg:border-r lg:border-white/15 lg:pr-10">
           <Link href="/" className="inline-flex" aria-label="EcoMulch home">
-            <Image
-              src="/images/brand/ecomulch-logo-reversed.png"
-              alt="EcoMulch, Sustainable Urban Greening"
-              width={900}
-              height={304}
-              sizes="220px"
-              className="h-[68px] w-auto lg:h-[74px]"
-            />
+            {footerLogo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={footerLogo} alt="EcoMulch, Sustainable Urban Greening" className="h-[4.25rem] w-auto lg:h-[4.625rem]" />
+            ) : (
+              <Image
+                src="/images/brand/ecomulch-logo-reversed.png"
+                alt="EcoMulch, Sustainable Urban Greening"
+                width={900}
+                height={304}
+                sizes="220px" /* ds-allow-hardcode */
+                className="h-[4.25rem] w-auto lg:h-[4.625rem]"
+              />
+            )}
           </Link>
           <p className="mt-6 max-w-[20rem] text-[1rem] leading-[1.5] text-white/85">
             {s?.footerTagline || DEFAULT_TAGLINE}
@@ -103,10 +113,10 @@ export function SiteFooter({
 
         {/* Explore */}
         <nav aria-label="Footer: explore" className="lg:pl-6">
-          <Heading>Explore</Heading>
+          <Heading>{siteText(s, "footerExploreHeading")}</Heading>
           <ul className="mt-4 space-y-2.5">
-            {explore.map((l) => (
-              <li key={l.href}>
+            {explore.map((l, i) => (
+              <li key={`${l.href}-${i}`}>
                 <Link href={l.href} className={LINK}>
                   {l.label}
                 </Link>
@@ -117,10 +127,10 @@ export function SiteFooter({
 
         {/* Solutions */}
         <nav aria-label="Footer: our solutions">
-          <Heading>Our Solutions</Heading>
+          <Heading>{siteText(s, "footerSolutionsHeading")}</Heading>
           <ul className="mt-4 space-y-2.5">
-            {solutions.map((l) => (
-              <li key={l.href}>
+            {solutions.map((l, i) => (
+              <li key={`${l.href}-${i}`}>
                 <Link href={l.href} className={LINK}>
                   {l.label}
                 </Link>
@@ -131,7 +141,7 @@ export function SiteFooter({
 
         {/* Contact */}
         <div className="col-span-2 lg:col-span-1">
-          <Heading>Get in Touch</Heading>
+          <Heading>{siteText(s, "footerContactHeading")}</Heading>
           <ul className="mt-4 space-y-3.5 text-[0.98rem] text-white/85">
             {s?.location !== "" && (
               <li className="flex items-center gap-4">
@@ -158,7 +168,7 @@ export function SiteFooter({
             <li className="flex items-center gap-4">
               <WhatsAppIcon className="h-5 w-5 shrink-0 text-white" />
               <a href={waUrl} target="_blank" rel="noopener noreferrer" className="hover:text-pine-mint">
-                Chat with us on WhatsApp
+                {siteText(s, "footerWhatsapp")}
               </a>
             </li>
           </ul>
@@ -167,10 +177,10 @@ export function SiteFooter({
 
       <div className="container-site relative">
         <div className="flex flex-col gap-3 border-t border-white/20 py-6 text-[0.9rem] text-white/80 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} EcoMulch. All rights reserved.</p>
+          <p>{siteText(s, "footerCopyright").replace("{year}", String(new Date().getFullYear()))}</p>
           {/* Privacy Policy / Terms of Use links go here once those pages exist. */}
           <a href={email ? `mailto:${email}` : waUrl} {...(email ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="hover:text-pine-mint">
-            Contact
+            {siteText(s, "footerContactLink")}
           </a>
         </div>
       </div>

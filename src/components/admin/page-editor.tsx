@@ -120,7 +120,7 @@ export function PageEditor({ page }: { page: Page }) {
   );
 
   return (
-    <div className="mx-auto max-w-3xl p-8 pb-32">
+    <div className="mx-auto max-w-3xl px-4 pb-32 pt-6 sm:p-8 sm:pb-32">
       <header className="mb-6 flex items-start justify-between gap-4">
         <div>
           <p className="text-sm font-600 text-brand-600">Editing page</p>
@@ -266,7 +266,7 @@ export function PageEditor({ page }: { page: Page }) {
       </div>
 
       {/* Sticky save bar */}
-      <div className="fixed bottom-0 left-64 right-0 border-t border-line bg-white/90 px-8 py-3 backdrop-blur">
+      <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-line bg-white/90 px-4 py-3 sm:px-8 lg:left-64 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4">
           <p className="text-sm">
             {error ? (

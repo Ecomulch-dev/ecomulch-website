@@ -17,6 +17,7 @@ import {
   type Article,
 } from "@/lib/blog/articles";
 import { getTheme } from "@/lib/blog/themes";
+import { siteText } from "@/lib/content/site-text";
 
 export const dynamic = "force-dynamic";
 
@@ -96,13 +97,13 @@ export default async function BlogPage({
           <div className="container-site">
             <div className="flex items-end justify-between gap-4">
               <h2 className="text-[1.8rem] font-800 tracking-[-0.015em] text-ink sm:text-[2.1rem]">
-                Latest from EcoMulch
+                {siteText(settings, "blogLatestHeading")}
               </h2>
               <Link
                 href="/blog#articles"
                 className="group flex shrink-0 items-center gap-2 pb-1.5 text-[0.95rem] font-700 text-brand-700 hover:text-brand-800"
               >
-                View all articles
+                {siteText(settings, "blogViewAll")}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={2.2} />
               </Link>
             </div>
@@ -130,7 +131,7 @@ export default async function BlogPage({
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
                   <Meta a={latest} />
                   <span className="flex items-center gap-2 text-[0.95rem] font-700 text-brand-700">
-                    Read the article
+                    {siteText(settings, "blogReadArticle")}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={2.2} />
                   </span>
                 </div>
@@ -144,11 +145,10 @@ export default async function BlogPage({
       <section className="pt-12">
         <div className="container-site">
           <h2 className="text-[1.8rem] font-800 tracking-[-0.015em] text-ink sm:text-[2.1rem]">
-            Explore Our Articles by Theme
+            {siteText(settings, "blogThemesHeading")}
           </h2>
           <p className="mt-1.5 text-[1rem] leading-[1.5] text-ink-light">
-            Choose a topic you’re interested in. Each theme brings together articles,
-            practical guidance and real experiences from EcoMulch.
+            {siteText(settings, "blogThemesIntro")}
           </p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {themes.map((t) => (
@@ -179,7 +179,7 @@ export default async function BlogPage({
                   <h3 className="text-[1.05rem] font-800 leading-[1.2] text-ink">{t.name}</h3>
                   <p className="mt-1.5 text-[0.88rem] leading-[1.45] text-ink-light">{t.blurb}</p>
                   <span className="mt-auto flex items-center gap-2 pt-3 text-[0.9rem] font-700 text-brand-700">
-                    Explore articles
+                    {siteText(settings, "blogExploreTheme")}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={2.2} />
                   </span>
                 </div>
@@ -191,13 +191,13 @@ export default async function BlogPage({
                 Not sure where to start?
               </h3>
               <p className="mt-2 text-[0.95rem] leading-[1.45] text-ink-light">
-                Browse all articles in chronological order.
+                {siteText(settings, "blogBrowseAll")}
               </p>
               <Link
                 href={themeHref()}
                 className="group mt-4 flex w-fit items-center gap-2 rounded-md border-[1.5px] border-brand-600 bg-white px-5 py-2.5 text-[0.95rem] font-700 text-brand-700 transition-colors hover:bg-brand-50"
               >
-                View all articles
+                {siteText(settings, "blogViewAll")}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={2.2} />
               </Link>
             </div>
@@ -270,7 +270,7 @@ export default async function BlogPage({
                 scroll={false}
                 className="rounded-md border-[1.5px] border-brand-600 px-6 py-2.5 text-[0.95rem] font-700 text-brand-700 transition-colors hover:bg-brand-50"
               >
-                Load more articles
+                {siteText(settings, "blogLoadMore")}
               </Link>
             </div>
           )}
