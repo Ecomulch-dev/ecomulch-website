@@ -1,66 +1,44 @@
 export const WHO_WHY = {
-  "hero": {
-    "_label": "Hero",
-    "image": "/images/why-hero.jpg",
-    "imageAlt": "Flowering plants on a rooftop garden with a city skyline at sunset",
-    "eyebrow": "Our Why",
-    "title": "Our Why",
-    "subtitle": "Sustainable urban greening is essential for creating cities that are greener, healthier, more resilient and more enjoyable places to live."
-  },
-  "what": {
-    "_label": "What is sustainable urban greening?",
-    "title": "What Is Sustainable Urban Greening—\nand Why Does It Matter?",
-    "paras": [
-      "Sustainable urban greening is about intentionally making room for plants and other living systems as our towns and cities grow.",
-      "It goes beyond planting trees, lawns or flowers. It asks how plants, soils, water and biodiversity can be incorporated into the homes, neighbourhoods, buildings and other urban spaces we create—and how these living systems can be designed and cared for so that they continue to thrive over time."
-    ],
-    "image": "/images/why-what.jpg",
-    "imageAlt": "A vine-covered house in a lush garden with city towers behind"
-  },
-  "challenges": {
-    "_label": "The challenges we face",
+  "top": {
+    "_label": "Our Why (top of page): the challenges we face",
+    "pageTitle": "Our Why",
     "title": "The Challenges We Face",
     "paras": [
-      "Urbanization is transforming our relationship with the natural environment.",
-      "Across Africa, new homes are being built, infrastructure is expanding, and towns and cities are becoming denser and increasingly built-up. As this happens, trees and vegetation are removed, soils are disturbed or covered, natural habitats are fragmented, and rainwater moves differently across increasingly hard surfaces. Everyday opportunities for people to live alongside plants and nature can also diminish."
+      "Urbanisation is transforming our relationship with the natural environment.",
+      "Across Africa, as towns and cities grow, buildings and roads replace vegetation. Paving leaves less ground for rainwater to soak into and fewer places for plants to grow. Growing urban populations also generate more waste."
     ],
-    "note": "Climate change and biodiversity loss make these challenges even more significant.",
-    "image": "/images/why-challenges.jpg",
-    "imageAlt": "Cracked, dry earth in front of a distant city skyline"
+    "image": "/images/who-why-construction.jpg",
+    "imageAlt": "Apartment blocks beside a building site with a worker in a hi-vis vest"
   },
-  "opportunity": {
-    "_label": "An opportunity for a better future",
-    "title": "An Opportunity for a Better Future",
+  "room": {
+    "_label": "Making room for greenery",
+    "title": "Making Room for Greenery",
     "paras": [
-      "But we do not believe urban development and living systems have to grow apart."
+      "People are increasingly seeking ways to bring nature into their homes and neighbourhoods. They plant trees, create flower beds and grow plants in containers on balconies, patios and walls."
     ],
-    "highlight": "Sustainable urban greening offers an opportunity to think differently about the places we are creating—to make room for nature within development and to create urban environments that are greener, healthier, more resilient and more enjoyable places to live.",
-    "image": "/images/why-opportunity.jpg",
-    "imageAlt": "Sunlight through trees over dense greenery with city towers beyond"
+    "highlight": "Preserving and adding greenery as our towns and cities grow is what we mean by urban greening.",
+    "after": "Helping plants thrive in these spaces comes with its own challenges.",
+    "image": "/images/who-why-balcony.jpg",
+    "imageAlt": "Potted plants and a hanging basket of pink flowers on an apartment balcony"
   },
-  "benefits": {
-    "_label": "Benefits row",
-    "items": [
-      {
-        "icon": "leaf-outline",
-        "label": "Greener neighbourhoods"
-      },
-      {
-        "icon": "shield",
-        "label": "Healthier and more resilient communities"
-      },
-      {
-        "icon": "droplet",
-        "label": "Better management of water and soils"
-      },
-      {
-        "icon": "sprout-trio",
-        "label": "Support for biodiversity and ecosystems"
-      },
-      {
-        "icon": "community",
-        "label": "More enjoyable places for people to live"
-      }
-    ]
+  "materials": {
+    "_label": "An opportunity for sustainable urban greening",
+    "title": "An Opportunity for Sustainable Urban Greening",
+    "paras": [
+      "Our towns and cities also generate materials that can support these efforts. At EcoMulch, we turn sugarcane peels, coconut husks, tree bark and timber offcuts into useful materials that protect soil, improve growing conditions and enhance the appearance of planted spaces.",
+      "This is one of many ways to make urban greening more sustainable."
+    ],
+    "image": "/images/who-flowerbed.jpg",
+    "imageAlt": "A mulched flower bed with pink flowers along a house and a paved path"
+  },
+  "definition": {
+    "_label": "Definition box",
+    "text": "Sustainable urban greening is an approach to preserving and adding greenery in our increasingly built-up towns and cities that seeks to improve the health of our environment, minimise environmental harm and enhance people’s quality of life."
+  },
+  "next": {
+    "_label": "Closing question and button",
+    "question": "What principles guide our approach to sustainable urban greening?",
+    "buttonLabel": "Explore Our Approach",
+    "buttonHref": "/who-we-are/principles"
   }
 };

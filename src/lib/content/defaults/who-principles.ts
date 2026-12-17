@@ -1,31 +1,25 @@
 export const WHO_PRINCIPLES = {
-  "hero": {
-    "_label": "Hero",
-    "image": "/images/principles-hero.jpg",
-    "imageAlt": "Flowering plants in a rooftop garden with city towers at sunset",
-    "eyebrow": "Our Approach",
-    "title": "Sustainable Urban\nGreening Principles",
-    "subtitle": "Our framework for creating living environments that are greener, healthier, more resilient and more enjoyable places to live."
-  },
-  "intro": {
-    "_label": "Introduction",
+  "opening": {
+    "_label": "Our Approach (top of page)",
+    "title": "Our Approach",
     "paras": [
       "There is no single formula for sustainable urban greening.",
       "Every place has its own climate, soils, plants, materials, patterns of development and ways of living. What sustainable urban greening looks like in Nairobi and Kiambu will not necessarily be the same as what it looks like elsewhere in the world.",
-      "As EcoMulch has grown, we have therefore begun developing a set of principles to guide how we approach sustainable urban greening within our own context."
+      "As EcoMulch has grown, we have begun developing a set of principles to guide how we approach sustainable urban greening within our own context."
     ],
     "highlight": "These principles reflect what we have learned so far, the challenges we believe matter, and the kind of living environments we want our work to help create."
   },
-  "explorer": {
-    "_label": "The principles (explorer)",
+  "principleList": {
+    "_label": "The 12 principles",
     "title": "Our Sustainable Urban Greening Principles",
-    "lede": "Explore the 12 principles that guide our approach.\nSelect any principle below to learn more about what it means and how it shapes our work.",
+    "lede": "Select any of the 12 principles below to learn more about what it means and how it shapes our work.",
+    "ledePhone": "Tap a principle to see how it shapes our work.",
     "principles": [
       {
-        "label": "Urbanization",
+        "label": "Urbanisation",
         "subtitle": "Plan for living systems as part of how we build and grow.",
         "icon": "urbanization",
-        "title": "Recognize Rapid Urbanization as a Defining Transformation",
+        "title": "Recognise Rapid Urbanisation as a Defining Transformation",
         "body": "Living systems should be considered as part of how we plan, build and steward growing urban environments—not simply added after development is complete."
       },
       {
@@ -106,12 +100,16 @@ export const WHO_PRINCIPLES = {
         "body": "We observe, test, document and continually refine our work so that what we do responds to the environmental and urban conditions of the places in which we operate."
       }
     ]
+
   },
-  "closing": {
-    "_label": "Closing",
-    "paras": [
-      "These principles are not a finished formula.",
-      "They are the framework through which EcoMulch continues to learn, make decisions and refine our approach to sustainable urban greening."
-    ]
+  "evolve": {
+    "_label": "Green box under the principles",
+    "text": "These principles continue to evolve as we learn, experiment and refine our approach to sustainable urban greening."
+  },
+  "next": {
+    "_label": "Closing question and button",
+    "question": "How do these principles shape the work we do at EcoMulch?",
+    "buttonLabel": "Explore Our Work",
+    "buttonHref": "/#our-work"
   }
 };
