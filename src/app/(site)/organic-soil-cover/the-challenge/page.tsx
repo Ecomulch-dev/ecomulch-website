@@ -8,16 +8,15 @@ import { getPageContent } from "@/lib/content/store";
 import { OSC_CHALLENGE } from "@/lib/content/defaults/organic-soil-cover";
 import { ic } from "@/lib/content/page-helpers";
 import { rich } from "@/lib/content/rich";
+import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
 // routes), and this refresh is only a safety net.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "The Organic Soil Cover Challenge",
-  description:
-    "Why bare soil remains so common in our urban landscapes, and why leaving soil exposed matters for growing conditions, maintenance and appearance.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("organic-soil-cover--the-challenge");
+}
 
 export default async function OscChallengePage() {
   const { intro, why, matters, next } = await getPageContent("organic-soil-cover--the-challenge", OSC_CHALLENGE);

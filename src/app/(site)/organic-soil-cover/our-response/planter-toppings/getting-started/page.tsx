@@ -6,16 +6,15 @@ import { getPageContent, linkSettings } from "@/lib/content/store";
 import { OSC_TOPPING_START } from "@/lib/content/defaults/organic-soil-cover";
 import { ic, linkFor } from "@/lib/content/page-helpers";
 import { rich } from "@/lib/content/rich";
+import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
 // routes), and this refresh is only a safety net.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "Getting Started with Our Organic Planter Toppings",
-  description:
-    "Choose your planter topping, pick a package size and submit your order request on WhatsApp.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("organic-soil-cover--our-response--planter-toppings--getting-started");
+}
 
 const STEP_TITLE = "text-[1.45rem] font-800 leading-[1.15] tracking-[-0.015em] text-pine-deep sm:text-[1.8rem] xl:text-[2.2rem]";
 

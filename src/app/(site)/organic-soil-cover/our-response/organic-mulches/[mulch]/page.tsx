@@ -7,6 +7,7 @@ import { getPageContent } from "@/lib/content/store";
 import { MULCHES, MULCH_PRODUCTS } from "@/lib/content/defaults/organic-soil-cover";
 import { ic } from "@/lib/content/page-helpers";
 import { rich } from "@/lib/content/rich";
+import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
 // routes), and this refresh is only a safety net.
@@ -20,8 +21,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { mulch } = await params;
-  const d = MULCH_PRODUCTS[mulch];
-  return d ? { title: d.intro.title, description: d.intro.body } : {};
+  return pageMetadata(`organic-soil-cover--our-response--organic-mulches--${mulch}`);
 }
 
 export default async function MulchPage({ params }: Params) {

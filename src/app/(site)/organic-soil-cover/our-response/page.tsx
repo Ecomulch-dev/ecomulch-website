@@ -6,16 +6,15 @@ import { getPageContent } from "@/lib/content/store";
 import { OSC_RESPONSE } from "@/lib/content/defaults/organic-soil-cover";
 import { ic } from "@/lib/content/page-helpers";
 import { rich } from "@/lib/content/rich";
+import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
 // routes), and this refresh is only a safety net.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "Our Response to the Organic Soil Cover Challenge",
-  description:
-    "Organic mulches and planter toppings made from recovered green waste, and the Say No to Bare Soil campaign for greater awareness of soil cover.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("organic-soil-cover--our-response");
+}
 
 export default async function OscResponsePage() {
   const { intro, products, awareness } = await getPageContent("organic-soil-cover--our-response", OSC_RESPONSE);

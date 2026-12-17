@@ -12,16 +12,15 @@ import {
 import { getPageContent } from "@/lib/content/store";
 import { WHO_WHY } from "@/lib/content/defaults/who-why";
 import { Paras } from "@/lib/content/rich";
+import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
 // routes), and this refresh is only a safety net.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "Our Why",
-  description:
-    "Why sustainable urban greening matters: preserving and adding greenery as our towns and cities grow, and putting urban green waste to good use.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("who-we-are--our-why");
+}
 
 export default async function OurWhyPage() {
   const { top, room, materials, definition, next } = await getPageContent("who-we-are--our-why", WHO_WHY);

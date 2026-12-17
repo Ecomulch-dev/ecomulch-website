@@ -7,16 +7,15 @@ import { getPageContent } from "@/lib/content/store";
 import { GUS_OFFER } from "@/lib/content/defaults/gus-offer";
 import { badge, ic } from "@/lib/content/page-helpers";
 import { Paras } from "@/lib/content/rich";
+import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
 // routes), and this refresh is only a safety net.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "What We Offer",
-  description:
-    "Two practical ways EcoMulch is helping bring plants into the spaces where people live and work: curated indoor and patio plants, and transformed urban flower beds.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("greening-urban-spaces--what-we-offer");
+}
 
 export default async function WhatWeOfferPage() {
   const { hero, offers } = await getPageContent("greening-urban-spaces--what-we-offer", GUS_OFFER);

@@ -6,16 +6,15 @@ import { getPageContent } from "@/lib/content/store";
 import { OSC_MULCHES } from "@/lib/content/defaults/organic-soil-cover";
 import { ic } from "@/lib/content/page-helpers";
 import { rich } from "@/lib/content/rich";
+import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
 // routes), and this refresh is only a safety net.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "Our Organic Mulches",
-  description:
-    "Shredded Bark, Wood Chips, Miwa and Coco Fiber mulches made from recovered green waste, and how to choose and order them.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("organic-soil-cover--our-response--organic-mulches");
+}
 
 export default async function OrganicMulchesPage() {
   const { intro, products, process, start } = await getPageContent(

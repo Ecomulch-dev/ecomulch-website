@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import { FieldInput } from "./field-inputs";
 import type { FieldDef } from "@/lib/content/types";
+import { SeoFields, type Seo } from "@/components/admin/seo-fields";
+import type { SeoDefault } from "@/lib/content/seo-defaults";
 
 /*
  * Editor for fixed-layout pages. The form is generated from the shape of the
@@ -294,6 +296,8 @@ export function ContentEditor({
   group,
   content,
   defaults,
+  seo: initialSeo,
+  seoDefaults,
 }: {
   slug: string;
   title: string;
@@ -301,8 +305,11 @@ export function ContentEditor({
   group: string;
   content: Obj;
   defaults: Obj;
+  seo?: Seo;
+  seoDefaults: SeoDefault | null;
 }) {
   const [data, setData] = useState<Obj>(content);
+  const [seo, setSeo] = useState<Seo>(initialSeo ?? {});
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -322,7 +329,7 @@ export function ContentEditor({
       const res = await fetch(`/api/admin/pages/${slug}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content: data }),
+        body: JSON.stringify({ content: data, seo }),
       });
       if (res.ok) {
         setDirty(false);
@@ -358,6 +365,20 @@ export function ContentEditor({
           <ExternalLink className="h-4 w-4" /> View page
         </a>
       </header>
+
+      {seoDefaults && (
+        <SeoFields
+          value={seo}
+          defaults={seoDefaults}
+          path={path}
+          absolute={seoDefaults.absolute}
+          onChange={(next) => {
+            setSeo(next);
+            setDirty(true);
+            setSaved(false);
+          }}
+        />
+      )}
 
       <p className="mb-5 flex items-start gap-2.5 rounded-xl bg-brand-50 px-4 py-3 text-sm text-ink-light">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />

@@ -18,14 +18,13 @@ import {
 } from "@/lib/blog/articles";
 import { getTheme } from "@/lib/blog/themes";
 import { siteText } from "@/lib/content/site-text";
+import { pageMetadata } from "@/lib/content/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description:
-    "Stories, observations and practical guidance from EcoMulch’s journey to recycle green waste, protect soil and create thriving urban environments for plants and people.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("blog");
+}
 
 const PAGE_SIZE = 6;
 

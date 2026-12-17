@@ -7,16 +7,15 @@ import { getPageContent } from "@/lib/content/store";
 import { RGW_CHALLENGE } from "@/lib/content/defaults/rgw-challenge";
 import { badge, ic } from "@/lib/content/page-helpers";
 import { Paras } from "@/lib/content/rich";
+import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
 // routes), and this refresh is only a safety net.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "The Green Waste Challenge",
-  description:
-    "What is green waste, where does it come from, and why does finding better uses for it matter for healthier, more sustainable towns and cities?",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("recycling-green-waste--the-challenge");
+}
 
 export default async function GreenWasteChallengePage() {
   const { hero, growing, differently, kinds, matters, journey } = await getPageContent(

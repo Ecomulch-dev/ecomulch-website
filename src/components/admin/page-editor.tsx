@@ -20,6 +20,8 @@ import {
   getBlockSchema,
 } from "@/lib/content/blocks-schema";
 import type { Block, Page } from "@/lib/content/types";
+import { SeoFields, type Seo } from "@/components/admin/seo-fields";
+import type { SeoDefault } from "@/lib/content/seo-defaults";
 
 function newId(type: string): string {
   const rand =
@@ -29,8 +31,9 @@ function newId(type: string): string {
   return `${type}-${rand}`;
 }
 
-export function PageEditor({ page }: { page: Page }) {
+export function PageEditor({ page, seoDefaults }: { page: Page; seoDefaults: SeoDefault | null }) {
   const [blocks, setBlocks] = useState<Block[]>(page.blocks);
+  const [seo, setSeo] = useState<Seo>(page.seo ?? {});
   const [open, setOpen] = useState<Record<string, boolean>>(
     Object.fromEntries(page.blocks.map((b) => [b.id, true])),
   );
@@ -97,7 +100,7 @@ export function PageEditor({ page }: { page: Page }) {
       const res = await fetch(`/api/admin/pages/${page.slug}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...page, blocks }),
+        body: JSON.stringify({ ...page, blocks, seo }),
       });
       if (res.ok) {
         setDirty(false);
@@ -138,6 +141,20 @@ export function PageEditor({ page }: { page: Page }) {
           <ExternalLink className="h-4 w-4" /> View page
         </a>
       </header>
+
+      {seoDefaults && (
+        <SeoFields
+          value={seo}
+          defaults={seoDefaults}
+          path={page.path}
+          absolute={seoDefaults.absolute}
+          onChange={(next) => {
+            setSeo(next);
+            setDirty(true);
+            setSaved(false);
+          }}
+        />
+      )}
 
       <div className="space-y-4">
         {blocks.map((block, idx) => {

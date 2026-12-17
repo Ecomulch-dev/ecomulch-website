@@ -6,16 +6,15 @@ import { getPageContent, linkSettings } from "@/lib/content/store";
 import { OSC_MULCH_START } from "@/lib/content/defaults/organic-soil-cover";
 import { ic, linkFor } from "@/lib/content/page-helpers";
 import { rich } from "@/lib/content/rich";
+import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
 // routes), and this refresh is only a safety net.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "Getting Started with Our Organic Mulches",
-  description:
-    "Choose the organic mulch that suits your needs, estimate how many 50-litre bags you need and submit your order request on WhatsApp.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("organic-soil-cover--our-response--organic-mulches--getting-started");
+}
 
 const STEP_TITLE = "text-[1.45rem] font-800 leading-[1.15] tracking-[-0.015em] text-pine-deep sm:text-[1.8rem] xl:text-[2.2rem]";
 

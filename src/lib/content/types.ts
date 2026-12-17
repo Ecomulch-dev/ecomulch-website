@@ -29,6 +29,8 @@ export type Page = {
   content?: Record<string, unknown>;
   /** ISO timestamp of the last save, set by the repository. */
   updatedAt?: string;
+  /** Search-engine title and description; blank = the standard wording. */
+  seo?: { title?: string; description?: string };
 };
 
 /** A single link used throughout the site (buttons, nav, cards). */

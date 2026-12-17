@@ -6,16 +6,15 @@ import { getPageContent } from "@/lib/content/store";
 import { OSC_TOPPINGS } from "@/lib/content/defaults/organic-soil-cover";
 import { ic } from "@/lib/content/page-helpers";
 import { rich } from "@/lib/content/rich";
+import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
 // routes), and this refresh is only a safety net.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "Our Organic Planter Toppings",
-  description:
-    "Coco Chips, Pine Cone Flakes, Coco Fiber and Bark Fiber: natural finishing layers for planters, made from recovered green waste.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("organic-soil-cover--our-response--planter-toppings");
+}
 
 export default async function PlanterToppingsPage() {
   const { intro, products, process, start } = await getPageContent(

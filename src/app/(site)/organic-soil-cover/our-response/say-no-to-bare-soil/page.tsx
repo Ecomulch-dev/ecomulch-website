@@ -8,16 +8,15 @@ import { getPageContent, linkSettings } from "@/lib/content/store";
 import { OSC_CAMPAIGN } from "@/lib/content/defaults/organic-soil-cover";
 import { ic, linkFor } from "@/lib/content/page-helpers";
 import { rich } from "@/lib/content/rich";
+import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
 // routes), and this refresh is only a safety net.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "Say No to Bare Soil",
-  description:
-    "EcoMulch’s campaign to recognise exposed soil as a challenge and protect it: learn, practise and advocate, or help spread the message.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("organic-soil-cover--our-response--say-no-to-bare-soil");
+}
 
 const NUM = "grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-700 text-[1.2rem] font-800 text-white sm:h-12 sm:w-12 sm:text-[1.4rem]";
 const PANEL_TITLE = "text-[1.45rem] font-800 leading-[1.12] tracking-[-0.015em] text-pine-deep sm:text-[1.8rem] xl:text-[2.3rem]";

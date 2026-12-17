@@ -8,16 +8,15 @@ import { getPageContent, linkSettings } from "@/lib/content/store";
 import { FLOWER_BEDS } from "@/lib/content/defaults/flower-beds";
 import { ic, linkFor } from "@/lib/content/page-helpers";
 import { rich } from "@/lib/content/rich";
+import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
 // routes), and this refresh is only a safety net.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "Transforming Urban Flower Beds",
-  description:
-    "Healthier, more attractive flower beds through thoughtful plant selection, improved growing conditions, soil protection and ongoing care.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("greening-urban-spaces--what-we-offer--flower-beds");
+}
 
 /** The seed value for the video link is YouTube's home page: treat it as "not set yet". */
 const isRealVideo = (url: string) => Boolean(url) && !/^https?:\/\/(www\.)?youtube\.com\/?$/.test(url.trim());

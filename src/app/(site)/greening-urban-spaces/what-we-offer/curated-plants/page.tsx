@@ -7,16 +7,15 @@ import { getPageContent, linkSettings } from "@/lib/content/store";
 import { CURATED_PLANTS } from "@/lib/content/defaults/curated-plants";
 import { ic, linkFor } from "@/lib/content/page-helpers";
 import { rich } from "@/lib/content/rich";
+import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
 // routes), and this refresh is only a safety net.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "Curated Indoor & Patio Plants",
-  description:
-    "Container plants for homes with little or no ground: the challenges, our six-step approach, and our curated plants with optional professional installation.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("greening-urban-spaces--what-we-offer--curated-plants");
+}
 
 function Pill({ children, tone = "mint" }: { children: React.ReactNode; tone?: "mint" | "cream" }) {
   return (

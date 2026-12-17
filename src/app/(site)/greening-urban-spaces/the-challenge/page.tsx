@@ -17,16 +17,15 @@ import { getPageContent } from "@/lib/content/store";
 import { GUS_CHALLENGE } from "@/lib/content/defaults/gus-challenge";
 import { ic } from "@/lib/content/page-helpers";
 import { rich } from "@/lib/content/rich";
+import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
 // routes), and this refresh is only a safety net.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "The Urban Greening Challenge",
-  description:
-    "Where we grow plants in built-up environments, what growing plants requires, and how EcoMulch is responding to the urban greening challenge.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("greening-urban-spaces--the-challenge");
+}
 
 const BODY = "text-[1.02rem] leading-[1.5] text-pine-deep/85 sm:text-[1.08rem] xl:text-[1.15rem]";
 

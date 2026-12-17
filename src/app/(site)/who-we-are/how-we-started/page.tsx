@@ -4,16 +4,15 @@ import { StoryNext, StoryPage, StoryRow, StoryTitle, storyBody, storyHeading, st
 import { getPageContent } from "@/lib/content/store";
 import { WHO_HOW } from "@/lib/content/defaults/who-how";
 import { Paras } from "@/lib/content/rich";
+import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
 // routes), and this refresh is only a safety net.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "How We Started",
-  description:
-    "EcoMulch began in 2024 with a question about making Africa's urbanisation more sustainable, and an early experiment turning sugarcane peels into mulch.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("who-we-are--how-we-started");
+}
 
 export default async function HowWeStartedPage() {
   const { intro, sugarcane, greening, next } = await getPageContent("who-we-are--how-we-started", WHO_HOW);

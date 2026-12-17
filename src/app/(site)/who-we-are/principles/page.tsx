@@ -5,16 +5,15 @@ import { StoryNext, StoryNote, StoryPage, StoryTitle, storyBody, storyHighlight 
 import { getPageContent } from "@/lib/content/store";
 import { WHO_PRINCIPLES } from "@/lib/content/defaults/who-principles";
 import { Paras } from "@/lib/content/rich";
+import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
 // routes), and this refresh is only a safety net.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "Our Approach",
-  description:
-    "The sustainable urban greening principles that guide how EcoMulch approaches greener, healthier and more resilient urban spaces.",
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("who-we-are--principles");
+}
 
 export default async function PrinciplesPage() {
   const { opening, principleList, evolve, next } = await getPageContent("who-we-are--principles", WHO_PRINCIPLES);
