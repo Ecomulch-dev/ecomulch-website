@@ -213,8 +213,8 @@ function CardLink({ c, compact = false }: { c: HomeCard; compact?: boolean }) {
       href={c.href}
       className="group flex h-full flex-col overflow-hidden rounded-2xl bg-[#fcfcfa] shadow-[0_2px_6px_rgba(12,36,27,0.05),0_14px_30px_-18px_rgba(12,36,27,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_4px_10px_rgba(12,36,27,0.06),0_24px_40px_-20px_rgba(12,36,27,0.35)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pine/40"
     >
-      {/* Our Solutions keeps its photos short so they never outweigh the text. */}
-      <div className={`relative overflow-hidden ${compact ? "aspect-[7/2] sm:aspect-[2/1] lg:aspect-[11/5]" : "aspect-[486/222]"}`}>
+      {/* Our Solutions uses 4:3, the shape phone cameras shoot, so a phone photo fits uncropped. */}
+      <div className={`relative overflow-hidden ${compact ? "aspect-[4/3]" : "aspect-[486/222]"}`}>
         <Image
           src={c.image}
           alt={c.imageAlt}
