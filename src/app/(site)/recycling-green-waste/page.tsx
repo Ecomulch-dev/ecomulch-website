@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { BlockRenderer } from "@/components/blocks/block-renderer";
-import { getPage, getSettings, whatsappUrl } from "@/lib/content/store";
+import { ExploreBand, ExploreCards, LandingHero } from "@/components/pillar/parts";
+import { RGW_LANDING } from "@/lib/content/defaults/pillar-rgw";
+import { ic } from "@/lib/content/page-helpers";
+import { getPageContent } from "@/lib/content/store";
 import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
@@ -13,15 +14,13 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RecyclingGreenWastePage() {
-  const [page, settings] = await Promise.all([
-    getPage("recycling-green-waste"),
-    getSettings(),
-  ]);
-  if (!page) notFound();
+  const { opening, exploreLearn } = await getPageContent("recycling-green-waste", RGW_LANDING);
   return (
-    <BlockRenderer
-      blocks={page.blocks}
-      ctx={{ whatsappUrl: whatsappUrl(settings) }}
-    />
+    <>
+      <LandingHero title="Recycling Green Waste" {...opening} />
+      <ExploreBand title={exploreLearn.title}>
+        <ExploreCards items={exploreLearn.cards.map((c) => ({ ...c, icon: ic(c.icon) }))} />
+      </ExploreBand>
+    </>
   );
 }

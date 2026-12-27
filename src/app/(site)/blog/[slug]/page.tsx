@@ -6,7 +6,6 @@ import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, ChevronRight, Leaf, ListTree } from "lucide-react";
 import {
   articleOutline,
-  articleThemes,
   findPublished,
   formatDate,
   readingMinutes,
@@ -16,6 +15,8 @@ import {
   type ArticleBlock,
 } from "@/lib/blog/articles";
 import { getTheme } from "@/lib/blog/themes";
+import { BlogListLink } from "@/components/blog/blog-list-link";
+import { rich } from "@/lib/content/rich";
 import { loadArticles } from "@/lib/blog/store";
 import { getSettings } from "@/lib/content/store";
 import { siteText } from "@/lib/content/site-text";
@@ -60,7 +61,18 @@ export async function generateMetadata({ params, searchParams }: Params): Promis
 function Block({ b }: { b: ArticleBlock }) {
   switch (b.type) {
     case "p":
-      return <p>{b.text}</p>;
+      return <p>{rich(b.text, "font-800 text-ink")}</p>;
+    case "list":
+      return (
+        <ul className="list-disc space-y-1.5 pl-6 marker:text-brand-600">
+          {b.text
+            .split("\n")
+            .filter((line) => line.trim())
+            .map((line, i) => (
+              <li key={i}>{rich(line, "font-800 text-ink")}</li>
+            ))}
+        </ul>
+      );
     case "h2":
       return (
         <h2
@@ -129,8 +141,7 @@ export default async function ArticlePage({ params, searchParams }: Params) {
   if (!a) notFound();
   const settings = await getSettings();
 
-  const primary = getTheme(a.primaryTheme)!;
-  const themes = articleThemes(a);
+  const category = getTheme(a.primaryTheme)!;
   const cont = visibleContinue(all, a);
 
   const jsonLd = {
@@ -147,7 +158,7 @@ export default async function ArticlePage({ params, searchParams }: Params) {
     <article>
       {preview && a.status !== "published" && (
         <p className="bg-amber-100 px-5 py-2.5 text-center text-sm font-700 text-amber-900">
-          Preview — this article is a draft and is not visible to the public yet.
+          Preview — this article is {a.status === "unpublished" ? "unpublished" : "a draft"} and visitors can’t see it.
         </p>
       )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -159,17 +170,17 @@ export default async function ArticlePage({ params, searchParams }: Params) {
       <div className="container-site pt-5">
         <nav aria-label="Breadcrumb">
           {/* Mobile simplifies to a single "Back to Blog" link. */}
-          <Link href="/blog" className="text-[0.9rem] font-700 text-brand-700 sm:hidden">
+          <BlogListLink className="inline-flex min-h-11 items-center text-[0.95rem] font-700 text-brand-700 sm:hidden">
             ← Back to Blog
-          </Link>
+          </BlogListLink>
           <ol className="hidden flex-wrap items-center gap-2 text-[0.86rem] sm:flex">
             <li><Link href="/" className="text-brand-700 hover:underline">Home</Link></li>
             <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-ink-light" /></li>
-            <li><Link href="/blog" className="text-brand-700 hover:underline">Blog</Link></li>
+            <li><BlogListLink className="text-brand-700 hover:underline">Blog</BlogListLink></li>
             <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-ink-light" /></li>
             <li>
-              <Link href={`/blog?theme=${primary.slug}#articles`} className="text-brand-700 hover:underline">
-                {primary.name}
+              <Link href={`/blog?category=${category.slug}#articles`} className="text-brand-700 hover:underline">
+                {category.name}
               </Link>
             </li>
             <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-ink-light" /></li>
@@ -186,18 +197,12 @@ export default async function ArticlePage({ params, searchParams }: Params) {
           <span className="mx-2 text-line">|</span>
           {readingMinutes(a)} min read
         </p>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {themes.map((t) => (
-            <li key={t.slug}>
-              <Link
-                href={`/blog?theme=${t.slug}#articles`}
-                className="inline-block rounded-full bg-pastel-mint px-3.5 py-1.5 text-[0.8rem] font-700 text-brand-700 transition-colors hover:bg-brand-100"
-              >
-                {t.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <Link
+          href={`/blog?category=${category.slug}#articles`}
+          className="mt-4 inline-block rounded-full bg-pastel-mint px-4 py-2 text-[0.86rem] font-800 uppercase tracking-[0.02em] text-brand-700 transition-colors hover:bg-brand-100"
+        >
+          {category.name}
+        </Link>
 
         <div className="mt-8 grid gap-10 pb-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
           <div className="min-w-0">

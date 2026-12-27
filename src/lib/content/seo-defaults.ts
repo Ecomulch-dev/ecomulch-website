@@ -1,4 +1,4 @@
-import { MULCH_PRODUCTS, TOPPING_PRODUCTS } from "./defaults/organic-soil-cover";
+import { MULCH_PRODUCTS, TOPPING_PRODUCTS } from "./defaults/pillar-osc";
 
 /**
  * Each page's standard search-engine title and description. The admin shows
@@ -16,27 +16,23 @@ export const SEO_DEFAULTS: Record<string, SeoDefault> = {
   },
   "blog": {
     "title": "Blog",
-    "description": "Stories, observations and practical guidance from EcoMulch’s journey to recycle green waste, protect soil and create thriving urban environments for plants and people."
+    "description": "Practical ideas for greener, healthier spaces: what EcoMulch is learning about recycling green waste, protecting soil and sustaining greenery in our towns and cities."
   },
   "greening-urban-spaces": {
     "title": "Greening Urban Spaces",
-    "description": "Practical ways to bring more living green into the places where people live and work: flower bed transformations, indoor and patio plants, and guidance on growing plants in built-up environments."
+    "description": "Why greening built-up towns and cities is challenging, and how EcoMulch helps with flower bed transformations and curated indoor and patio plants."
   },
   "greening-urban-spaces--the-challenge": {
-    "title": "The Urban Greening Challenge",
-    "description": "Where we grow plants in built-up environments, what growing plants requires, and how EcoMulch is responding to the urban greening challenge."
+    "title": "The Challenge of Greening Urban Spaces",
+    "description": "Where do we make room for greenery as towns grow? Limited ground, paved spaces, growing conditions and the know-how plants need to thrive."
   },
   "greening-urban-spaces--what-we-offer--curated-plants": {
     "title": "Curated Indoor & Patio Plants",
-    "description": "Container plants for homes with little or no ground: the challenges, our six-step approach, and our curated plants with optional professional installation."
+    "description": "Indoor plants, patio and balcony plants, hanging flower baskets and succulents, chosen, potted and nurtured by EcoMulch. Available in and around Nairobi."
   },
   "greening-urban-spaces--what-we-offer--flower-beds": {
-    "title": "Transforming Urban Flower Beds",
-    "description": "Healthier, more attractive flower beds through thoughtful plant selection, improved growing conditions, soil protection and ongoing care."
-  },
-  "greening-urban-spaces--what-we-offer": {
-    "title": "What We Offer",
-    "description": "Two practical ways EcoMulch is helping bring plants into the spaces where people live and work: curated indoor and patio plants, and transformed urban flower beds."
+    "title": "Flower Bed Transformations",
+    "description": "From ordinary to amazing: how EcoMulch designs, prepares, plants and cares for flower beds. Currently available in Nairobi and Kiambu."
   },
   "organic-soil-cover--our-response--organic-mulches--getting-started": {
     "title": "Getting Started with Our Organic Mulches",
@@ -64,31 +60,31 @@ export const SEO_DEFAULTS: Record<string, SeoDefault> = {
   },
   "organic-soil-cover": {
     "title": "Organic Soil Cover",
-    "description": "Natural, plant-derived materials to protect and finish exposed soil: why soil cover matters, our organic mulches and planter toppings, and the Say No to Bare Soil campaign."
+    "description": "Why soil cover matters, and how EcoMulch turns green waste into organic mulches and planter toppings that protect soil and finish planted spaces."
   },
   "organic-soil-cover--the-challenge": {
     "title": "The Organic Soil Cover Challenge",
-    "description": "Why bare soil remains so common in our urban landscapes, and why leaving soil exposed matters for growing conditions, maintenance and appearance."
+    "description": "Why bare soil is so common in urban gardens, what leaving it exposed does to growing conditions, and how organic materials can protect it."
   },
   "recycling-green-waste--our-journey--green-coconut-husks": {
-    "title": "Green Coconut Husks — Our Recycling Green Waste Journey",
-    "description": "How discarded madafu husks revealed coco fibre, chunks, chips and cocopeat — and led EcoMulch into soil cover and growing media made from recovered materials."
+    "title": "Our Recycling Journey: Green Coconut Husks",
+    "description": "Chapter 2 of our recycling journey: how discarded madafu husks gave us coco mulch, planter toppings and cocopeat for growing plants."
   },
-  "recycling-green-waste--our-journey--pine-bark": {
-    "title": "Pine Bark — Our Recycling Green Waste Journey",
-    "description": "A roadside fire near Naivasha led EcoMulch to sawmill pine bark — and to asking which material, or combination of materials, is right for a particular space."
+  "recycling-green-waste--our-journey--tree-bark": {
+    "title": "Our Recycling Journey: Tree Bark",
+    "description": "Chapter 3 of our recycling journey: how bark being burned near Naivasha became Shredded Bark Mulch, a natural finish for flower beds."
   },
   "recycling-green-waste--our-journey--sugarcane-peels": {
-    "title": "Sugarcane Peels — Our Recycling Green Waste Journey",
-    "description": "How discarded sugarcane peels around Nairobi became Miwa Mulch — a specialised, transitional soil-cover material."
+    "title": "Our Recycling Journey: Sugarcane Peels",
+    "description": "Chapter 1 of our recycling journey: how composting experiments with discarded sugarcane peels around Nairobi led EcoMulch to Miwa Mulch."
   },
   "recycling-green-waste": {
     "title": "Recycling Green Waste",
-    "description": "Giving green waste another life: how EcoMulch recovers sugarcane peels, green coconut husks and pine bark and puts them to work in healthier, greener urban landscapes."
+    "description": "Our growing towns and cities generate large amounts of organic plant waste. See how EcoMulch recovers it and puts it back to useful work."
   },
   "recycling-green-waste--the-challenge": {
     "title": "The Green Waste Challenge",
-    "description": "What is green waste, where does it come from, and why does finding better uses for it matter for healthier, more sustainable towns and cities?"
+    "description": "What green waste is, where it comes from in our towns and cities, and why materials that are hard to manage as waste can be valuable as a resource."
   },
   "who-we-are--how-we-started": {
     "title": "How We Started",
@@ -118,11 +114,11 @@ export function seoDefault(slug: string): SeoDefault | null {
   if (SEO_DEFAULTS[slug]) return SEO_DEFAULTS[slug];
   if (slug.startsWith(MULCH_PREFIX)) {
     const d = MULCH_PRODUCTS[slug.slice(MULCH_PREFIX.length)];
-    if (d) return { title: d.intro.title, description: plain(d.intro.body) };
+    if (d) return { title: d.overview.title, description: plain(d.overview.paras[0] ?? "") };
   }
   if (slug.startsWith(TOPPING_PREFIX)) {
     const d = TOPPING_PRODUCTS[slug.slice(TOPPING_PREFIX.length)];
-    if (d) return { title: `${d.intro.title} planter topping`, description: plain(d.intro.body) };
+    if (d) return { title: `${d.overview.title} planter topping`, description: plain(d.overview.paras[0] ?? "") };
   }
   return null;
 }

@@ -35,7 +35,7 @@ export default async function DashboardPage() {
     checkBackend(),
   ]);
   const published = articles.filter((a) => a.status === "published").length;
-  const drafts = articles.length - published;
+  const drafts = articles.filter((a) => a.status === "draft").length;
 
   const checklist = [
     { ok: settings.whatsappNumber !== SEED_SETTINGS.whatsappNumber, label: "Real WhatsApp number" },

@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { IconDisc, IntroHero } from "@/components/section/explore";
-import { BODY, GoButton, NumberedHead, Panel } from "@/components/section/osc";
-import { SectionCrumbs } from "@/components/section/section-crumbs";
-import { getPageContent } from "@/lib/content/store";
-import { OSC_RESPONSE } from "@/lib/content/defaults/organic-soil-cover";
+import { Box, COPY, HEADING, Key, PageTitle, PillarPage, Pill, StoryBlock, SUBHEAD, Text } from "@/components/pillar/parts";
+import { OSC_RESPONSE } from "@/lib/content/defaults/pillar-osc";
 import { ic } from "@/lib/content/page-helpers";
-import { rich } from "@/lib/content/rich";
+import { getPageContent } from "@/lib/content/store";
 import { pageMetadata } from "@/lib/content/seo";
 
 // Served ready-made; an admin save rebuilds it at once (see the admin API
@@ -16,74 +13,68 @@ export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("organic-soil-cover--our-response");
 }
 
-export default async function OscResponsePage() {
-  const { intro, products, awareness } = await getPageContent("organic-soil-cover--our-response", OSC_RESPONSE);
+const NUMBER = "grid h-12 w-12 shrink-0 place-items-center rounded-full text-[1.2rem] font-800 lg:h-14 lg:w-14 lg:text-[1.35rem]";
+
+export default async function OrganicSoilCoverResponsePage() {
+  const c = await getPageContent("organic-soil-cover--our-response", OSC_RESPONSE);
   return (
-    <>
-      <SectionCrumbs
-        items={[
-          { label: "Organic Soil Cover", href: "/organic-soil-cover" },
-          { label: "Our Response" },
-        ]}
-      />
-      <IntroHero
-        eyebrow={intro.eyebrow}
-        title={intro.title}
-        image={intro.image}
-        mobileImage={intro.mobileImage || undefined}
-        imageAlt={intro.imageAlt}
-        photo="fade"
-        mobileAspect="aspect-[666/200]"
+    <PillarPage
+      trail={[
+        { label: "Home", href: "/" },
+        { label: "Organic Soil Cover", href: "/organic-soil-cover" },
+        { label: "Our Response" },
+      ]}
+    >
+      <StoryBlock
+        first
+        image={c.overview.image}
+        imageAlt={c.overview.imageAlt}
+        paras={c.overview.paras}
+        head={<PageTitle>{c.overview.title}</PageTitle>}
       >
-        {intro.paras.map((p, i) => (
-          <p key={i}>{rich(p, "font-800 text-pine-deep")}</p>
-        ))}
-      </IntroHero>
+        <Key>{c.overview.highlight}</Key>
+      </StoryBlock>
 
-      <section className="pb-16 pt-8 lg:pb-20 lg:pt-10">
-        <div className="container-site space-y-4 lg:space-y-5">
-          <Panel>
-            <NumberedHead num="01" title={products.title}>
-              <p>{rich(products.body)}</p>
-            </NumberedHead>
-            <div className="mt-5 grid gap-3 md:grid-cols-2 lg:gap-5">
-              {products.items.map((it, i) => (
-                <article key={i} className="flex flex-col rounded-2xl bg-white p-4 shadow-hair sm:p-6">
-                  <div className="flex items-center gap-4 sm:gap-6">
-                    <IconDisc
-                      icon={ic(it.icon)}
-                      tone={it._tone}
-                      className="h-16 w-16 sm:h-20 sm:w-20 xl:h-24 xl:w-24"
-                      iconClassName="h-8 w-8 sm:h-10 sm:w-10 xl:h-12 xl:w-12"
-                    />
-                    <span aria-hidden="true" className="w-px shrink-0 self-stretch bg-pine-deep/25" />
-                    <h3 className="text-[1.3rem] font-800 leading-[1.15] text-pine-deep sm:text-[1.55rem] xl:text-[1.85rem]">{it.title}</h3>
-                  </div>
-                  <p className={`mt-3 sm:pl-[calc(5rem+3rem+1px)] xl:pl-[calc(6rem+3rem+1px)] ${BODY}`}>{rich(it.body)}</p>
-                  <div className="mt-auto pt-5 sm:pl-[calc(5rem+3rem+1px)] xl:pl-[calc(6rem+3rem+1px)]">
-                    <GoButton href={it.href} block>
-                      {it.cta}
-                    </GoButton>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </Panel>
+      <Box className="mt-10 lg:mt-14">
+        <h2 className={`flex items-center gap-4 ${HEADING}`}>
+          <span aria-hidden="true" className={`${NUMBER} bg-disc-lime text-brand-700`}>01</span>
+          {c.solutions.title}
+        </h2>
+        <Text items={c.solutions.paras} className="mt-4" />
+        <Key>{c.solutions.highlight}</Key>
+        <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:gap-6">
+          {c.solutions.cards.map((card, i) => {
+            const Icon = ic(card.icon);
+            return (
+              <li key={i} className="flex flex-col rounded-2xl bg-white p-5 shadow-float sm:p-6 lg:rounded-3xl lg:p-8">
+                <h3 className={`flex items-center gap-4 ${SUBHEAD}`}>
+                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-disc-mint lg:h-16 lg:w-16">
+                    <Icon className="h-8 w-8 text-brand-600 lg:h-9 lg:w-9" strokeWidth={1.8} />
+                  </span>
+                  {card.title}
+                </h3>
+                <p className={`mb-5 mt-4 flex-1 ${COPY}`}>{card.body}</p>
+                <Pill href={card.buttonHref} className="sm:w-full">
+                  {card.buttonLabel}
+                </Pill>
+              </li>
+            );
+          })}
+        </ul>
+      </Box>
 
-          <Panel tone="cream" className="lg:flex lg:items-center lg:gap-10">
-            <div className="lg:flex-1">
-              <NumberedHead num="02" tone="cream" title={awareness.title}>
-                <p>{rich(awareness.body)}</p>
-              </NumberedHead>
-            </div>
-            <div className="mt-5 lg:mt-0 lg:shrink-0">
-              <GoButton href={awareness.href} block>
-                {awareness.cta}
-              </GoButton>
-            </div>
-          </Panel>
+      <Box tone="cream" className="mt-6 lg:mt-8">
+        <h2 className={`flex items-center gap-4 ${HEADING}`}>
+          <span aria-hidden="true" className={`${NUMBER} bg-wash-cream-deep text-glyph-amber`}>02</span>
+          {c.promoting.title}
+        </h2>
+        <div className="mt-4 gap-10 lg:flex lg:items-center lg:justify-between">
+          <Text items={c.promoting.paras} bold="font-800 text-brand-600" className="max-w-[56rem]" />
+          <Pill href={c.promoting.buttonHref} className="mt-6 shrink-0 lg:mt-0">
+            {c.promoting.buttonLabel}
+          </Pill>
         </div>
-      </section>
-    </>
+      </Box>
+    </PillarPage>
   );
 }

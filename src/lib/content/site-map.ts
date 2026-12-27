@@ -2,9 +2,9 @@
  * Every editable page on the site, grouped the way the public menu is.
  *
  *  - "blocks"  pages are built from sections the editor can add, remove and
- *    reorder (the section landing pages and the homepage).
+ *    reorder (the homepage and Who We Are).
  *  - "content" pages keep a fixed, designed layout; every text, photo, link
- *    and repeatable item on them is editable (the sub-pages).
+ *    and repeatable item on them is editable (every other page).
  *
  * Content-page slugs are the URL path with "/" replaced by "--".
  */
@@ -45,12 +45,11 @@ export const SITE_MAP: SiteMapEntry[] = [
   content("/who-we-are/our-why", "Our Why", "Who We Are"),
   content("/who-we-are/principles", "Our Approach", "Who We Are"),
 
-  { slug: "recycling-green-waste", title: "Recycling Green Waste", path: "/recycling-green-waste", group: "Recycling Green Waste", kind: "blocks" },
+  content("/recycling-green-waste", "Recycling Green Waste", "Recycling Green Waste"),
   content("/recycling-green-waste/the-challenge", "The Green Waste Challenge", "Recycling Green Waste"),
-  content("/recycling-green-waste/our-journey", "Our Journey (shared parts)", "Recycling Green Waste"),
   content("/recycling-green-waste/our-journey/sugarcane-peels", "Journey: Sugarcane Peels", "Recycling Green Waste"),
   content("/recycling-green-waste/our-journey/green-coconut-husks", "Journey: Green Coconut Husks", "Recycling Green Waste"),
-  content("/recycling-green-waste/our-journey/pine-bark", "Journey: Pine Bark", "Recycling Green Waste"),
+  content("/recycling-green-waste/our-journey/tree-bark", "Journey: Tree Bark", "Recycling Green Waste"),
 
   content("/organic-soil-cover", "Organic Soil Cover", "Organic Soil Cover"),
   content("/organic-soil-cover/the-challenge", "The Organic Soil Cover Challenge", "Organic Soil Cover"),
@@ -69,13 +68,12 @@ export const SITE_MAP: SiteMapEntry[] = [
   content("/organic-soil-cover/our-response/planter-toppings/bark-fiber", "Topping: Bark Fiber", "Organic Soil Cover"),
   content("/organic-soil-cover/our-response/say-no-to-bare-soil", "Say No to Bare Soil (campaign)", "Organic Soil Cover"),
 
-  { slug: "greening-urban-spaces", title: "Greening Urban Spaces", path: "/greening-urban-spaces", group: "Greening Urban Spaces", kind: "blocks" },
+  content("/greening-urban-spaces", "Greening Urban Spaces", "Greening Urban Spaces"),
   content("/greening-urban-spaces/the-challenge", "The Urban Greening Challenge", "Greening Urban Spaces"),
-  content("/greening-urban-spaces/what-we-offer", "What We Offer", "Greening Urban Spaces"),
   content("/greening-urban-spaces/what-we-offer/curated-plants", "Curated Indoor & Patio Plants", "Greening Urban Spaces"),
-  content("/greening-urban-spaces/what-we-offer/flower-beds", "Transforming Flower Beds", "Greening Urban Spaces"),
+  content("/greening-urban-spaces/what-we-offer/flower-beds", "Flower Bed Transformations", "Greening Urban Spaces"),
 
-  { slug: "blog", title: "Blog homepage", path: "/blog", group: "Blog", kind: "blocks" },
+  content("/blog", "Blog homepage", "Blog"),
 ];
 
 export function findPage(slug: string): SiteMapEntry | undefined {

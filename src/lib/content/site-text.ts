@@ -28,21 +28,6 @@ export const SITE_TEXT = [
   { group: "Brand strip", key: "valuesThree", label: "Third value", value: "A Greener Tomorrow" },
   { group: "Brand strip", key: "valuesTagline", label: "Line on the right", value: "From Organic Resources to Thriving Urban Spaces" },
 
-  { group: "Blog", key: "blogLatestHeading", label: "Latest article heading", value: "Latest from EcoMulch" },
-  { group: "Blog", key: "blogViewAll", label: "View-all link", value: "View all articles" },
-  { group: "Blog", key: "blogReadArticle", label: "Read-article link", value: "Read the article" },
-  { group: "Blog", key: "blogThemesHeading", label: "Themes heading", value: "Explore Our Articles by Theme" },
-  {
-    group: "Blog",
-    key: "blogThemesIntro",
-    label: "Themes introduction",
-    value:
-      "Choose a topic you’re interested in. Each theme brings together articles, practical guidance and real experiences from EcoMulch.",
-    long: true,
-  },
-  { group: "Blog", key: "blogExploreTheme", label: "Theme card link", value: "Explore articles" },
-  { group: "Blog", key: "blogBrowseAll", label: "All-articles card text", value: "Browse all articles in chronological order." },
-  { group: "Blog", key: "blogLoadMore", label: "Load-more button", value: "Load more articles" },
   { group: "Blog", key: "blogMoreHeading", label: "More-articles button beside an article", value: "Explore More Articles" },
 ] as const;
 

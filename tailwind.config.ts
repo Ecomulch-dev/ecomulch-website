@@ -72,6 +72,8 @@ const config: Config = {
           mint: "#5cd9b0",
         },
         cream: "#f6f5eb",
+        // Dark green the landing-page hero photos fade into
+        grove: "#04371f",
         // Pale card grounds, icon discs and icon inks (GUS revisions, Nov 2026)
         wash: {
           mint: "#eef7ee",

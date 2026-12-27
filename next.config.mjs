@@ -22,7 +22,23 @@ const nextConfig = {
     // November 2026: "Say No to Bare Soil" became a campaign inside the new
     // Organic Soil Cover pillar. Keep old links working.
     const osc = "/organic-soil-cover";
+    // Short addresses for printed labels, signs and QR codes. The addresses
+    // are permanent; where they lead can be changed here at any time, so the
+    // redirects stay temporary (browsers don't remember the old destination).
+    const plants = "/greening-urban-spaces/what-we-offer/curated-plants";
     return [
+      { source: "/indoor", destination: `${plants}#indoor`, permanent: false },
+      { source: "/patio", destination: `${plants}#patio`, permanent: false },
+      { source: "/baskets", destination: `${plants}#baskets`, permanent: false },
+      { source: "/succulents", destination: `${plants}#succulents`, permanent: false },
+      // December 2026: the third journey chapter became "Tree Bark", and the
+      // Greening Urban Spaces page now links straight to both services.
+      {
+        source: "/recycling-green-waste/our-journey/pine-bark",
+        destination: "/recycling-green-waste/our-journey/tree-bark",
+        permanent: true,
+      },
+      { source: "/greening-urban-spaces/what-we-offer", destination: "/greening-urban-spaces", permanent: false },
       { source: "/say-no-to-bare-soil", destination: `${osc}/our-response/say-no-to-bare-soil`, permanent: false },
       { source: "/say-no-to-bare-soil/the-challenge", destination: `${osc}/the-challenge`, permanent: false },
       { source: "/say-no-to-bare-soil/our-response", destination: `${osc}/our-response`, permanent: false },

@@ -75,11 +75,22 @@ function Text({
 
 const BLOCK_LABEL: Record<ArticleBlock["type"], string> = {
   p: "Paragraph",
+  list: "Bullet list",
   h2: "Section heading",
   h3: "Sub-heading",
   figure: "Photo",
   callout: "Highlighted statement",
 };
+
+/** Puts **bold** or [link](…) marks around the words selected in a text box. */
+function wrapSelection(box: HTMLTextAreaElement, kind: "bold" | "link"): string {
+  const { selectionStart: from, selectionEnd: to, value } = box;
+  const words = value.slice(from, to);
+  if (kind === "bold") return `${value.slice(0, from)}**${words || "bold words"}**${value.slice(to)}`;
+  const href = window.prompt("Where should the link go? Use a page such as /organic-soil-cover, or a full https:// address.", "/");
+  if (!href?.trim()) return value;
+  return `${value.slice(0, from)}[${words || "link text"}](${href.trim().replace(/\s+/g, "%20")})${value.slice(to)}`;
+}
 
 function newBlock(type: ArticleBlock["type"]): ArticleBlock {
   if (type === "figure") return { type, image: "", alt: "", caption: "", align: "right" };
@@ -120,6 +131,7 @@ export function ArticleEditor({
     [a, others],
   );
   const published = a.status === "published";
+  const unpublished = a.status === "unpublished";
 
   async function persist(next: Article, kind: "save" | "publish") {
     next = { ...next, keywords: next.keywords.map((k) => k.trim()).filter(Boolean) };
@@ -138,7 +150,13 @@ export function ArticleEditor({
       }
       setA(next);
       setDirty(false);
-      setMsg({ kind: "ok", text: next.status === "published" ? "Published — the article is live." : "Draft saved." });
+      setMsg({ kind: "ok", text:
+          next.status === "published"
+            ? "Published — the article is live."
+            : next.status === "unpublished"
+              ? "Saved. The article is unpublished, so visitors can’t see it."
+              : "Draft saved.",
+      });
       if (originalSlug !== next.slug) router.replace(`/admin/articles/${next.slug}`);
       router.refresh();
       return true;
@@ -186,7 +204,7 @@ export function ArticleEditor({
                 published ? "bg-brand-50 text-brand-700" : "bg-amber-50 text-amber-800"
               }`}
             >
-              {published ? "Published" : "Draft"}
+              {published ? "Published" : unpublished ? "Unpublished" : "Draft"}
             </span>
             {a.slug && <span className="text-slate-400">/blog/{a.slug}</span>}
           </p>
@@ -217,7 +235,7 @@ export function ArticleEditor({
             }}
           />
           <Text
-            label="Summary (excerpt)"
+            label="Short description"
             help="Shown on article cards and when the article is shared."
             value={a.excerpt}
             onChange={(v) => set("excerpt", v)}
@@ -233,7 +251,7 @@ export function ArticleEditor({
           </div>
         </Card>
 
-        <Card title="Featured image" help="Shown wide (16:9) at the top of the article and on article cards.">
+        <Card title="Featured image" help="Shown as 4:3 on article cards and as a wide band at the top of the article. Best size: 1600 × 1200 pixels. Set a focal point if an important part gets cropped.">
           <FieldInput
             def={{ key: "img", label: "Photo", type: "image" }}
             value={a.featuredImage}
@@ -247,16 +265,15 @@ export function ArticleEditor({
           />
         </Card>
 
-        <Card title="Themes" help="Exactly one primary theme, plus up to two more if the article substantially covers them.">
+        <Card title="Category and keywords" help="The category sets which button on the Blog page shows this article.">
           <div>
-            <label className="mb-1.5 block text-sm font-600 text-ink">Primary theme</label>
+            <label htmlFor="article-category" className="mb-1.5 block text-sm font-600 text-ink">
+              Category
+            </label>
             <select
+              id="article-category"
               value={a.primaryTheme}
-              onChange={(e) => {
-                const t = e.target.value as ThemeSlug;
-                set("primaryTheme", t);
-                if (a.secondaryThemes.includes(t)) set("secondaryThemes", a.secondaryThemes.filter((x) => x !== t));
-              }}
+              onChange={(e) => set("primaryTheme", e.target.value as ThemeSlug)}
               className={inputCls}
             >
               {THEMES.map((t) => (
@@ -266,40 +283,9 @@ export function ArticleEditor({
               ))}
             </select>
           </div>
-          <div>
-            <p className="mb-1.5 text-sm font-600 text-ink">Secondary themes (up to two)</p>
-            <div className="grid gap-2 sm:grid-cols-2">
-              {THEMES.filter((t) => t.slug !== a.primaryTheme).map((t) => {
-                const on = a.secondaryThemes.includes(t.slug);
-                const full = !on && a.secondaryThemes.length >= 2;
-                return (
-                  <label
-                    key={t.slug}
-                    className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 text-sm ${
-                      on ? "border-brand-400 bg-brand-50" : "border-line"
-                    } ${full ? "opacity-50" : "cursor-pointer"}`}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={on}
-                      disabled={full}
-                      onChange={() =>
-                        set(
-                          "secondaryThemes",
-                          on ? a.secondaryThemes.filter((x) => x !== t.slug) : [...a.secondaryThemes, t.slug],
-                        )
-                      }
-                      className="accent-brand-600"
-                    />
-                    {t.name}
-                  </label>
-                );
-              })}
-            </div>
-          </div>
           <Text
             label="Keywords"
-            help="Comma-separated. For editorial use only — not shown to visitors."
+            help="As many as you like, separated by commas. Background information only; visitors never see them."
             value={a.keywords.join(", ")}
             onChange={(v) =>
               set(
@@ -331,10 +317,10 @@ export function ArticleEditor({
 
         <Card
           title="Article"
-          help="Section headings automatically build the “In this article” list. In text, write **words** for bold and [words](/page) for a link."
+          help="Section headings automatically build the “In this article” list. Select words in a paragraph and press Bold or Link to format them."
         >
           {a.body.map((b, i) => (
-            <div key={i} className="rounded-xl border border-line bg-surface-tint p-3.5">
+            <div key={i} data-block className="rounded-xl border border-line bg-surface-tint p-3.5">
               <div className="mb-2 flex items-center justify-between gap-3">
                 <select
                   value={b.type}
@@ -388,12 +374,35 @@ export function ArticleEditor({
               ) : b.type === "h2" || b.type === "h3" ? (
                 <input value={b.text} onChange={(e) => setBlock(i, { ...b, text: e.target.value })} className={`${inputCls} font-700`} />
               ) : (
-                <textarea
-                  value={b.text}
-                  onChange={(e) => setBlock(i, { ...b, text: e.target.value })}
-                  rows={b.type === "p" ? 4 : 2}
-                  className={`${inputCls} resize-y`}
-                />
+                <>
+                  {b.type !== "callout" && (
+                    <div className="mb-2 flex flex-wrap items-center gap-2">
+                      {(["bold", "link"] as const).map((k) => (
+                        <button
+                          key={k}
+                          type="button"
+                          // Keep the words selected while the button is pressed.
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={(e) => {
+                            const box = e.currentTarget.closest("[data-block]")?.querySelector("textarea");
+                            if (box) setBlock(i, { ...b, text: wrapSelection(box, k) });
+                          }}
+                          className="rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-700 text-ink hover:bg-surface"
+                        >
+                          {k === "bold" ? "Bold" : "Link"}
+                        </button>
+                      ))}
+                      {b.type === "list" && <span className="text-xs text-muted">One bullet per line</span>}
+                    </div>
+                  )}
+                  <textarea
+                    aria-label={BLOCK_LABEL[b.type]}
+                    value={b.text}
+                    onChange={(e) => setBlock(i, { ...b, text: e.target.value })}
+                    rows={b.type === "callout" ? 2 : 4}
+                    className={`${inputCls} resize-y`}
+                  />
+                </>
               )}
             </div>
           ))}
@@ -480,7 +489,7 @@ export function ArticleEditor({
               {linkable.map((o) => (
                 <option key={o.slug} value={o.slug}>
                   {o.title}
-                  {o.status !== "published" ? " (draft)" : ""}
+                  {o.status !== "published" ? ` (${o.status})` : ""}
                 </option>
               ))}
             </select>
@@ -506,7 +515,7 @@ export function ArticleEditor({
                       className="accent-brand-600"
                     />
                     {o.title}
-                    {o.status !== "published" && <span className="text-xs text-amber-700">(draft)</span>}
+                    {o.status !== "published" && <span className="text-xs text-amber-700">({o.status})</span>}
                   </label>
                 );
               })}
@@ -574,7 +583,7 @@ export function ArticleEditor({
               {published ? (
                 <button
                   type="button"
-                  onClick={() => persist({ ...a, status: "draft" }, "save")}
+                  onClick={() => persist({ ...a, status: "unpublished" }, "save")}
                   disabled={busy !== ""}
                   className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-700 text-ink-light hover:bg-surface disabled:opacity-50"
                 >
@@ -583,12 +592,12 @@ export function ArticleEditor({
               ) : (
                 <button
                   type="button"
-                  onClick={() => persist({ ...a, status: "draft" }, "save")}
+                  onClick={() => persist(a, "save")}
                   disabled={busy !== "" || !a.title.trim()}
                   className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-700 text-ink hover:bg-surface disabled:opacity-50"
                 >
                   {busy === "save" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-                  Save draft
+                  {unpublished ? "Save changes" : "Save draft"}
                 </button>
               )}
               <button

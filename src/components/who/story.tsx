@@ -67,7 +67,7 @@ export function StoryRow({
       <div className={flip ? "lg:order-2" : ""}>{children}</div>
       {src && (
         <div
-          className={`relative aspect-[12/5] overflow-hidden rounded-2xl shadow-[0_14px_30px_-18px_rgba(12,36,27,0.35)] lg:aspect-[16/7] lg:rounded-3xl ${
+          className={`relative aspect-[4/3] overflow-hidden rounded-2xl shadow-[0_14px_30px_-18px_rgba(12,36,27,0.35)] lg:rounded-3xl ${
             flip ? "lg:order-1" : ""
           } ${first ? "lg:self-start" : ""}`}
         >

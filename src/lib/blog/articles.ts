@@ -1,17 +1,18 @@
 /**
- * Blog articles. Each record carries the CMS publishing fields from the
- * Publishing & Discovery Guide v1.1 (§6): title/slug, excerpt, author, date,
- * featured image + alt, one primary theme, up to two secondary themes,
- * keywords, optional series, the contextual EcoMulch page, exactly one
+ * Blog articles. Each record carries the CMS publishing fields: title/slug,
+ * excerpt, author, date, featured image + alt, one category (a pillar),
+ * background keywords, optional series, the contextual EcoMulch page, one
  * Continue Exploring mode, SEO fields and a status.
  *
  * Everything public is derived from this list, so publishing an article
- * updates Latest, All Articles, the theme filters and cross-links at once.
+ * updates the listing, the category filters and cross-links at once.
  */
 import { getTheme, THEMES, type Theme, type ThemeSlug } from "./themes";
 
 export type ArticleBlock =
   | { type: "p"; text: string }
+  /** One bullet per line. */
+  | { type: "list"; text: string }
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
   | {
@@ -38,10 +39,9 @@ export type Article = {
   featuredImage: string;
   featuredAlt: string;
   featuredCaption?: string;
+  /** The article's one category. */
   primaryTheme: ThemeSlug;
-  /** Zero to two, no duplicates, never the primary theme. */
-  secondaryThemes: ThemeSlug[];
-  /** Editorial metadata only — not shown as public navigation in v1.0. */
+  /** Background information only, never shown on the public site. */
   keywords: string[];
   series?: { name: string; order: number };
   /** The one contextual EcoMulch destination for the sidebar. */
@@ -49,7 +49,8 @@ export type Article = {
   continueExploring: ContinueExploring | null;
   seoTitle: string;
   metaDescription: string;
-  status: "draft" | "published";
+  /** "unpublished" = was live, taken down, kept here. */
+  status: "draft" | "published" | "unpublished";
   body: ArticleBlock[];
 };
 
@@ -64,8 +65,7 @@ export const SEED_ARTICLES: Article[] = [
     date: "2026-09-18",
     featuredImage: "/images/article-bare-soil-feature.jpg",
     featuredAlt: "A flower bed with agapanthus and red flowers, with soil exposed between the plants",
-    primaryTheme: "organic-mulch-soil-cover",
-    secondaryThemes: ["flower-bed-design-care"],
+    primaryTheme: "organic-soil-cover",
     keywords: ["bare soil", "flower beds", "weeding", "soil cover", "hedges"],
     explore: {
       heading: "Interested in protecting the soil in your garden?",
@@ -158,17 +158,11 @@ export function findPublished(all: Article[], slug: string): Article | undefined
   return publishedOf(all).find((a) => a.slug === slug);
 }
 
-export function articleThemes(a: Article): Theme[] {
-  return [a.primaryTheme, ...a.secondaryThemes]
-    .map((t) => getTheme(t))
-    .filter((t): t is Theme => Boolean(t));
-}
-
 export function inTheme(a: Article, theme: ThemeSlug): boolean {
-  return a.primaryTheme === theme || a.secondaryThemes.includes(theme);
+  return a.primaryTheme === theme;
 }
 
-/** Themes with at least one published article — empty themes stay hidden. */
+/** Categories with at least one published article — empty ones stay hidden. */
 export function visibleThemes(all: Article[]): (Theme & { count: number })[] {
   const pub = publishedOf(all);
   return THEMES.map((t) => ({ ...t, count: pub.filter((a) => inTheme(a, t.slug)).length })).filter(
@@ -242,9 +236,7 @@ export function publishProblems(a: Article, all: Article[]): string[] {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date)) p.push("Choose a publication date.");
   if (!a.featuredImage) p.push("Add a featured image.");
   if (!a.featuredAlt.trim()) p.push("Describe the featured image (alt text).");
-  if (!getTheme(a.primaryTheme)) p.push("Choose a primary theme.");
-  if (a.secondaryThemes.length > 2) p.push("Choose at most two secondary themes.");
-  if (a.secondaryThemes.includes(a.primaryTheme)) p.push("A secondary theme can’t repeat the primary theme.");
+  if (!getTheme(a.primaryTheme)) p.push("Choose a category.");
   if (!a.body.some((b) => b.type === "p" && b.text.trim())) p.push("Write the article body.");
   if (a.body.some((b) => b.type === "figure" && (!b.image || !b.alt.trim())))
     p.push("Every photo in the article needs an image and a description.");
@@ -265,8 +257,7 @@ export function blankArticle(): Article {
     date: new Date().toISOString().slice(0, 10),
     featuredImage: "",
     featuredAlt: "",
-    primaryTheme: "organic-mulch-soil-cover",
-    secondaryThemes: [],
+    primaryTheme: "recycling-green-waste",
     keywords: [],
     explore: null,
     continueExploring: null,

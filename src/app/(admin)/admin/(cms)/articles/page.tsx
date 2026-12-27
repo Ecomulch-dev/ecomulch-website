@@ -10,6 +10,8 @@ export default async function ArticlesPage() {
   const all = await loadArticles({ strict: true });
   const sorted = [...all].sort((a, b) => b.date.localeCompare(a.date));
   const published = all.filter((a) => a.status === "published");
+  const unpublished = all.filter((a) => a.status === "unpublished").length;
+  const drafts = all.length - published.length - unpublished;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6 sm:p-8">
@@ -17,8 +19,8 @@ export default async function ArticlesPage() {
         <div>
           <h1 className="font-display text-3xl font-700 text-ink">Blog articles</h1>
           <p className="mt-1 text-ink-light">
-            {published.length} published · {all.length - published.length} draft
-            {all.length - published.length === 1 ? "" : "s"}
+            {published.length} published · {drafts} draft{drafts === 1 ? "" : "s"}
+            {unpublished > 0 && ` · ${unpublished} unpublished`}
           </p>
         </div>
         <Link
@@ -35,7 +37,7 @@ export default async function ArticlesPage() {
         ) : (
           <ul className="divide-y divide-line">
             {sorted.map((a) => {
-              const todo = a.status === "draft" ? publishProblems(a, all).length : 0;
+              const todo = a.status !== "published" ? publishProblems(a, all).length : 0;
               return (
                 <li key={a.slug}>
                   <Link
@@ -45,7 +47,7 @@ export default async function ArticlesPage() {
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-display text-base font-600 text-ink">{a.title || "Untitled"}</p>
                       <p className="mt-0.5 text-xs text-slate-400">
-                        {formatDate(a.date)} · {getTheme(a.primaryTheme)?.name ?? "No theme"}
+                        {formatDate(a.date)} · {getTheme(a.primaryTheme)?.name ?? "No category"}
                         {todo > 0 && ` · ${todo} thing(s) to complete before publishing`}
                       </p>
                     </div>
@@ -54,7 +56,7 @@ export default async function ArticlesPage() {
                         a.status === "published" ? "bg-brand-50 text-brand-700" : "bg-amber-50 text-amber-800"
                       }`}
                     >
-                      {a.status === "published" ? "Published" : "Draft"}
+                      {a.status === "published" ? "Published" : a.status === "unpublished" ? "Unpublished" : "Draft"}
                     </span>
                     <ArrowRight className="h-4 w-4 shrink-0 text-brand-600 transition-transform group-hover:translate-x-1" />
                   </Link>
@@ -66,12 +68,11 @@ export default async function ArticlesPage() {
       </div>
 
       <section className="mt-8">
-        <h2 className="text-sm font-700 uppercase tracking-wider text-slate-400">Theme coverage</h2>
+        <h2 className="text-sm font-700 uppercase tracking-wider text-slate-400">Articles in each category</h2>
         <p className="mt-1 text-sm text-ink-light">
-          Published articles per theme. Themes with none stay hidden on the Blog page. The launch
-          goal is at least two in each.
+          A category’s button appears on the Blog page once it has at least one published article.
         </p>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
           {THEMES.map((t) => {
             const n = published.filter((a) => inTheme(a, t.slug)).length;
             return (
@@ -79,7 +80,7 @@ export default async function ArticlesPage() {
                 <span className="text-sm font-600 text-ink">{t.name}</span>
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-xs font-700 ${
-                    n >= 2 ? "bg-brand-50 text-brand-700" : n === 1 ? "bg-amber-50 text-amber-800" : "bg-slate-100 text-slate-500"
+                    n >= 1 ? "bg-brand-50 text-brand-700" : "bg-slate-100 text-slate-500"
                   }`}
                 >
                   {n === 0 ? "Hidden — no articles" : `${n} article${n === 1 ? "" : "s"}`}

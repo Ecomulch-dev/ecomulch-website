@@ -25,6 +25,10 @@ export async function PUT(req: Request, { params }: Ctx) {
     return Response.json({ error: "An article needs at least a title." }, { status: 400 });
   }
 
+  if (!["draft", "published", "unpublished"].includes(article.status)) {
+    return Response.json({ error: "Unknown article status." }, { status: 400 });
+  }
+
   const all = await loadArticles({ strict: true });
   const others = all.filter((a) => a.slug !== slug);
   if (others.some((a) => a.slug === article.slug)) {

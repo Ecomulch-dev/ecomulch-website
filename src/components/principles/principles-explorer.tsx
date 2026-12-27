@@ -118,7 +118,7 @@ export function PrinciplesExplorer({ items }: { items: PrincipleItem[] }) {
                 type="button"
                 onClick={() => go(1)}
                 disabled={index === last}
-                className="inline-flex items-center gap-2.5 justify-self-end text-[0.95rem] font-700 text-brand-600 transition-colors hover:text-brand-700 disabled:cursor-default disabled:font-400 disabled:text-ink-light/50"
+                className="inline-flex items-center gap-2.5 justify-self-end text-[0.95rem] font-700 text-brand-700 transition-colors hover:text-brand-700 disabled:cursor-default disabled:font-400 disabled:text-ink-light/50"
               >
                 Next
                 <ArrowRight className="h-5 w-5" strokeWidth={2} />
